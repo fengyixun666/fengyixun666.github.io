@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="冯一洵的个人主页。华中科技大学机械工程硕士在读，关注具身智能与世界动作模型。项目包括 Fast-WAM 仿真复现和 LingBot-VA UR5 真机部署。">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://fengyixun666.github.io/">
+  <link rel="stylesheet" href="./style.css">
+  <title>冯一洵 · 个人主页</title>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="主导航">
+      <a class="brand" href="#about">冯一洵</a>
+      <div class="nav-links">
+        <a href="#projects">项目</a>
+        <a href="#education">教育</a>
+        <a href="https://github.com/fengyixun666">GitHub ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section id="about" class="intro" aria-labelledby="name">
+      <h1 id="name">冯一洵</h1>
+      <p class="affiliation">华中科技大学 · 机械工程硕士在读 · 2028 届</p>
+      <p class="bio">我关注具身智能中的机器人操作和世界动作模型（WAM）。目前的项目覆盖 LIBERO 仿真评测与推理分析，以及从双相机示教、模型后训练到 UR5 真机闭环的完整流程。</p>
+      <p class="availability">求职方向 · 具身智能算法实习</p>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 class="section-title" id="projects-title">项目经历</h2>
+      <article class="project">
+        <figure class="project-media">
+          <a href="https://github.com/fengyixun666/LingBot-VA-UR5/blob/main/docs/media.md" aria-label="观看 LingBot-VA 真机录像">
+            <img src="./assets/lingbot-va.webp" width="800" height="300" alt="UR5 顺序分拣台架的全局视角与腕部视角">
+          </a>
+          <figcaption>UR5 实拍 · 全局相机 / 腕部相机</figcaption>
+        </figure>
+        <div class="project-body">
+          <h3>LingBot-VA · UR5 后训练与真机闭环</h3>
+          <p class="results"><strong>65 条双相机示教</strong><span>·</span><strong>13 / 20 轮按序完成</strong></p>
+          <p>我采集双相机示教，适配动作接口并用 FSDP2 全参微调。在 UR5 上接通观测回传与动作执行闭环，通过双路录像核对双物体放置顺序。固定台架评测的 20 轮中有 1 轮人为扰动。</p>
+          <div class="project-links">
+            <a href="https://github.com/fengyixun666/LingBot-VA-UR5">项目仓库 ↗</a>
+            <a href="https://github.com/fengyixun666/LingBot-VA-UR5/blob/main/docs/media.md">真机录像 ↗</a>
+            <a href="https://arxiv.org/abs/2601.21998">原论文 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <figure class="project-media">
+          <a href="https://github.com/fengyixun666/Fast-WAM-LIBERO#libero-主评测" aria-label="查看 Fast-WAM 的 LIBERO 主评测">
+            <img src="./assets/fast-wam.webp" width="532" height="264" alt="LIBERO 长程操作任务中，机器人从初始状态移动咖啡壶到目标位置">
+          </a>
+          <figcaption>LIBERO 仿真 · 长程任务起止画面</figcaption>
+        </figure>
+        <div class="project-body">
+          <h3>Fast-WAM · LIBERO 复现与推理消融</h3>
+          <p class="results"><strong>97.15% 成功率</strong><span>·</span><strong>2,000 轮仿真评测</strong></p>
+          <p>我用公开权重复现四套 LIBERO 基准，对首帧 KV 缓存与 CUDA Graph 的推理耗时做分段测量。在另一组同权重实验中，按初始状态配对，比较首帧条件与显式生成未来视频的成功率和延迟。</p>
+          <div class="project-links">
+            <a href="https://github.com/fengyixun666/Fast-WAM-LIBERO">项目仓库 ↗</a>
+            <a href="https://github.com/fengyixun666/Fast-WAM-LIBERO/blob/main/docs/media.md">仿真录像 ↗</a>
+            <a href="https://arxiv.org/abs/2603.16666">原论文 ↗</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="education" aria-labelledby="education-title">
+      <h2 class="section-title" id="education-title">教育背景</h2>
+      <ul class="education">
+        <li><strong>华中科技大学</strong><span>机械工程 · 硕士在读</span></li>
+        <li><strong>太原理工大学</strong><span>机械设计制造及其自动化 · 本科</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <span>冯一洵</span>
+    <a href="https://github.com/fengyixun666">@fengyixun666</a>
+  </footer>
+</body>
+</html>
