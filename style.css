@@ -65,9 +65,12 @@ main, section, article { min-width: 0; }
 .about { padding: clamp(23px, 2.5vw, 31px); background: linear-gradient(110deg, #fff 54%, #f5f9ff); }
 .eyebrow { color: #557192; font-size: 10.5px; letter-spacing: .12em; font-weight: 750; line-height: 1.6; }
 .eyebrow span { margin-left: 7px; font-size: 10px; color: #738399; }
-.about h1 { margin: 6px 0 15px; font-size: clamp(25px, 3vw, 38px); font-weight: 770; letter-spacing: -.035em; line-height: 1.23; }
+.about h1 { margin: 0 0 15px; font-size: clamp(25px, 3vw, 38px); font-weight: 770; letter-spacing: -.035em; line-height: 1.23; }
 .about > p { max-width: 64em; font-size: 15px; color: var(--body); }
 .about > p + p { margin-top: 8px; }
+.career-callout { margin-top: 16px; padding: 14px 18px; background: #edf4fc; border: 1px solid #d7e5f5; border-left: 4px solid var(--navy); border-radius: 6px; color: var(--body); font-size: 14px; line-height: 1.8; }
+.career-callout strong { color: #1c4e83; }
+.career-callout a { color: #1c4e83; font-weight: 700; text-decoration: underline; overflow-wrap: anywhere; }
 .interest-tags, .tags { display: flex; flex-wrap: wrap; gap: 7px; padding: 0; list-style: none; }
 .interest-tags { margin-top: 18px; }
 .interest-tags li { color: #28588a; background: #eaf1fa; border: 1px solid #dce7f2; padding: 3px 10px; border-radius: 5px; font-size: 11.5px; font-weight: 630; }
@@ -159,7 +162,7 @@ main, section, article { min-width: 0; }
 .industry-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; margin: 25px 0 12px; }
 .industry-heading h3 { font-size: 18px; }
 .industry-heading span { font-size: 12px; color: var(--muted); }
-.industry-grid, .education-grid, .skill-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+.industry-grid, .education-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
 .industry { padding: 21px; }
 .industry h3 { font-size: 18px; margin: 7px 0 5px; line-height: 1.42; }
 .industry p { font-size: 13px; color: var(--body); }
@@ -181,9 +184,13 @@ main, section, article { min-width: 0; }
 .honors li { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; padding: 12px 0; color: var(--body); font-size: 13px; }
 .honors li + li { border-top: 1px solid var(--line); }
 .honors strong { font-size: 12px; font-weight: 670; color: #526c8b; white-space: nowrap; }
-.skill-grid { padding: 20px 22px; gap: 18px 27px; }
-.skill-grid h3 { font-size: 14px; color: var(--navy); margin-bottom: 4px; }
-.skill-grid p { color: var(--body); font-size: 13px; }
+.skill-list { padding: 3px 22px; }
+.skill-list > div { display: grid; grid-template-columns: 7em minmax(0, 1fr); align-items: baseline; gap: 7px 20px; padding: 14px 0; }
+.skill-list > div + div { border-top: 1px solid var(--line); }
+.skill-list dt { color: var(--navy); font-size: 14px; font-weight: 750; }
+.skill-list dd { margin: 0; color: var(--body); font-size: 14px; line-height: 1.75; }
+.skill-list dd strong { color: var(--ink); font-weight: 680; }
+.vla-sequence { margin-top: 5px; color: #355678; font-size: 12.5px; line-height: 1.95; overflow-wrap: anywhere; }
 .footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 9px 18px; padding: 15px 0 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
 
 @media (max-width: 1220px) {
@@ -238,7 +245,11 @@ main, section, article { min-width: 0; }
   .metrics dt { font-size: 10px; }
   .metrics dd { font-size: clamp(19px, 5vw, 25px); }
   .metrics .metric-detail { font-size: 10px; }
-  .case-grid, .media-grid, .industry-grid, .education-grid, .skill-grid { grid-template-columns: 1fr; }
+  .case-grid, .media-grid, .industry-grid, .education-grid { grid-template-columns: 1fr; }
+  .career-callout { padding: 12px; font-size: 13px; }
+  .skill-list { padding-inline: 16px; }
+  .skill-list > div { grid-template-columns: 1fr; gap: 4px; padding: 12px 0; }
+  .skill-list dd { font-size: 13px; }
   .case-grid { gap: 17px; }
   .media-card video, .result-image { aspect-ratio: 16 / 10; }
   .industry { padding: 17px; }

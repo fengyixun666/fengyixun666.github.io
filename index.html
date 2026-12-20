@@ -6,7 +6,7 @@
   <meta name="description" content="冯一洵，华中科技大学机械工程硕士在读。关注具身智能与世界动作模型，展示 Fast-WAM、LingBot-VA 与工业制造项目。">
   <meta name="theme-color" content="#f3f6fa">
   <link rel="canonical" href="https://fengyixun666.github.io/">
-  <link rel="stylesheet" href="./style.css?v=29bd6457d814">
+  <link rel="stylesheet" href="./style.css?v=7486847fb82f">
   <script src="./site.js?v=2934e73d7754" defer></script>
   <title>冯一洵 | 具身智能与机器人学习</title>
 </head>
@@ -17,10 +17,10 @@
       <a class="brand" href="#top">冯一洵 <span>· Yixun Feng</span></a>
       <div class="nav-links">
         <a href="#about" aria-current="location">关于</a>
-        <a href="#experience">项目经历</a>
+        <a href="#skills">技能</a>
         <a href="#education">教育</a>
         <a href="#honors">荣誉</a>
-        <a href="#skills">技能</a>
+        <a href="#experience">项目经历</a>
       </div>
       <a class="nav-github" href="https://github.com/fengyixun666">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
@@ -55,14 +55,69 @@
     <main>
       <section class="about panel" id="about" aria-labelledby="about-title">
         <div class="about-heading">
-          <p class="eyebrow">关于我 <span>ABOUT</span></p>
-          <h1 id="about-title">具身智能与世界动作模型</h1>
+          <h1 id="about-title">关于我</h1>
         </div>
         <p>我是华中科技大学机械工程专业硕士生冯一洵，研究兴趣是世界模型、世界动作模型（WAM）与 VLA，尤其关注从视觉预测到机器人动作执行的完整链路。</p>
         <p>我的实践覆盖 LIBERO 仿真评测、模型后训练、双相机数据采集和 UR5 真机闭环控制，同时在课题组承担工业制造领域的研发与工程实施任务。</p>
+        <div class="career-callout">
+          <p>我的意向岗位是<strong>具身智能算法工程师</strong>。我希望加入一个<strong>充满活力且目标明确的机器人团队</strong>。如果您对我的研究或项目感兴趣，欢迎通过 <a href="mailto:yixun_feng@163.com">yixun_feng@163.com</a> 联系我。</p>
+        </div>
         <ul class="interest-tags" aria-label="研究兴趣">
           <li>World Action Models</li><li>VLA</li><li>Robot Learning</li><li>Embodied AI</li>
         </ul>
+      </section>
+
+      <section class="other-section" id="skills" aria-labelledby="skills-title">
+        <header class="section-heading"><div><p class="eyebrow">TECHNICAL SKILLS</p><h2 id="skills-title">专业技能</h2></div></header>
+        <dl class="panel skill-list">
+          <div>
+            <dt>WAM</dt>
+            <dd>理解各种技术范式之间的区别，已分别在仿真 benchmark 复现并完成多组超参数消融实验、后训练全流程（完整遥操数据采集、真实数据微调、部署推理、真机复现）工作，通过实践深刻理解显式/隐式预测区别以及 sim/real baseline。</dd>
+          </div>
+          <div>
+            <dt>生成式</dt>
+            <dd><strong>熟悉生成式技术：</strong>DDIM、DDPM、CFG、Latent Diffusion、2D/3D VAE、U-Net、DiT、Flow Matching、Rectified Flow、Causal Conv3D、DMD 蒸馏等。</dd>
+          </div>
+          <div>
+            <dt>世界模型</dt>
+            <dd>理解生成式交互技术，时空视频分词、潜动作学习与动作条件下的自回归动力学建模。</dd>
+          </div>
+          <div>
+            <dt>VLA</dt>
+            <dd><strong>熟悉 pi 系列关键架构和迭代优化</strong><div class="vla-sequence">π0 (flow action) → π0-FAST (action tokenizer) → π0.5 (openworld) → π*0.6 (RL/experience) → π0.7 (steerable context + subgoal image)</div></dd>
+          </div>
+          <div>
+            <dt>工程实践</dt>
+            <dd>Python、PyTorch、Linux、ROS、MuJoCo LIBERO 仿真评测及 UR5 真机部署。</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="other-section" id="education" aria-labelledby="education-title">
+        <header class="section-heading"><div><p class="eyebrow">EDUCATION</p><h2 id="education-title">教育背景</h2></div></header>
+        <div class="education-grid">
+          <article class="education-card panel">
+            <div class="school-mark" aria-hidden="true">HUST</div>
+            <div><h3>华中科技大学</h3><p>机械科学与工程学院 · 机械工程硕士在读</p><p class="school-meta">2028 届 · GPA 3.70 · 专业前 20%</p><p class="school-courses">机器人学、智能制造系统、制造装备智能化控制技术</p></div>
+          </article>
+          <article class="education-card panel">
+            <div class="school-mark" aria-hidden="true">TYUT</div>
+            <div><h3>太原理工大学</h3><p>机械设计制造及其自动化 · 本科 · 卓越工程师计划</p><p class="school-meta">GPA 3.65 · 专业前 20%</p><p class="school-courses">机电一体化系统设计、机电传动与控制</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="other-section" id="honors" aria-labelledby="honors-title">
+        <header class="section-heading"><div><p class="eyebrow">AWARDS</p><h2 id="honors-title">荣誉奖励</h2></div></header>
+        <div class="panel honors-panel">
+          <ul class="honors">
+            <li><span>研究生学业奖学金</span><strong>二等奖 · 2 次</strong></li>
+            <li><span>第十六届全国大学生数学竞赛（非数 A 类）</span><strong>省级一等奖</strong></li>
+            <li><span>第十一届全国大学生机械创新设计大赛</span><strong>省级三等奖</strong></li>
+            <li><span>中国大学生计算机设计大赛（人工智能应用）</span><strong>省级优秀奖</strong></li>
+            <li><span>本科生单项奖学金、优秀学生奖学金</span><strong>1 次 / 2 次</strong></li>
+          </ul>
+        </div>
       </section>
 
       <section id="experience" class="projects-section" aria-labelledby="experience-title">
@@ -255,7 +310,7 @@
         </article>
 
         <div class="industry-heading">
-          <h3>产业合作项目</h3>
+          <h3>参与课题项目</h3>
           <span>东方电气 · 课题组合作</span>
         </div>
         <div class="industry-grid">
@@ -273,43 +328,6 @@
             <p>围绕多机型、多工序长时序加工数据开展刀具异常状态识别与自适应建模。</p>
             <ul><li>主轴电流与振动信号处理、特征工程</li><li>LSTM 实时分析与刀具状态监控</li><li>现场数据采集与 PLC I/O 联调</li></ul>
           </article>
-        </div>
-      </section>
-
-      <section class="other-section" id="education" aria-labelledby="education-title">
-        <header class="section-heading"><div><p class="eyebrow">EDUCATION</p><h2 id="education-title">教育背景</h2></div></header>
-        <div class="education-grid">
-          <article class="education-card panel">
-            <div class="school-mark" aria-hidden="true">HUST</div>
-            <div><h3>华中科技大学</h3><p>机械科学与工程学院 · 机械工程硕士在读</p><p class="school-meta">2028 届 · GPA 3.70 · 专业前 20%</p><p class="school-courses">机器人学、智能制造系统、制造装备智能化控制技术</p></div>
-          </article>
-          <article class="education-card panel">
-            <div class="school-mark" aria-hidden="true">TYUT</div>
-            <div><h3>太原理工大学</h3><p>机械设计制造及其自动化 · 本科 · 卓越工程师计划</p><p class="school-meta">GPA 3.65 · 专业前 20%</p><p class="school-courses">机电一体化系统设计、机电传动与控制</p></div>
-          </article>
-        </div>
-      </section>
-
-      <section class="other-section" id="honors" aria-labelledby="honors-title">
-        <header class="section-heading"><div><p class="eyebrow">AWARDS</p><h2 id="honors-title">荣誉奖励</h2></div></header>
-        <div class="panel honors-panel">
-          <ul class="honors">
-            <li><span>研究生学业奖学金</span><strong>二等奖 · 2 次</strong></li>
-            <li><span>第十六届全国大学生数学竞赛（非数 A 类）</span><strong>省级一等奖</strong></li>
-            <li><span>第十一届全国大学生机械创新设计大赛</span><strong>省级三等奖</strong></li>
-            <li><span>中国大学生计算机设计大赛（人工智能应用）</span><strong>省级优秀奖</strong></li>
-            <li><span>本科生单项奖学金、优秀学生奖学金</span><strong>1 次 / 2 次</strong></li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="other-section" id="skills" aria-labelledby="skills-title">
-        <header class="section-heading"><div><p class="eyebrow">TECHNICAL SKILLS</p><h2 id="skills-title">专业技能</h2></div></header>
-        <div class="panel skill-grid">
-          <div><h3>WAM 与 VLA</h3><p>世界动作模型、动作条件视频预测、显式/隐式预测、π 系列 VLA 架构。</p></div>
-          <div><h3>生成式模型</h3><p>DDPM / DDIM、VAE、DiT、CFG、Flow Matching、Rectified Flow。</p></div>
-          <div><h3>模型训练与推理</h3><p>Python、PyTorch、FSDP2、KV Cache、CUDA Graph、延迟分析与消融。</p></div>
-          <div><h3>机器人与工程实践</h3><p>UR5、双相机遥操与数据采集、LIBERO、MuJoCo、ROS、Linux。</p></div>
         </div>
       </section>
     </main>
