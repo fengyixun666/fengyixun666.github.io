@@ -40,7 +40,7 @@
       <section class="intro" id="about" aria-labelledby="about-title">
         <h1 id="about-title">机器人操作与世界动作模型</h1>
         <p>我是华中科技大学机械工程硕士生冯一洵，关注机器人怎样用视觉观测生成动作，以及怎样把模型接进真实控制闭环。</p>
-        <p>我在 LIBERO 上复现 Fast-WAM 并分析显式生成未来视频的开销，也为 UR5 采集双相机示教，后训练 LingBot-VA 并完成真机评测。课题组与东方电气的合作项目涉及刀具监控和多轴加工。</p>
+        <p>我在 LIBERO 上复现 Fast-WAM 并分析显式生成未来视频的开销，也为 UR5 采集双相机示教，后训练 LingBot-VA 并完成真机评测。课题组与东方电气的合作项目涉及刀具状态监控和多机协同制造。</p>
       </section>
 
       <section class="section" id="experience" aria-labelledby="experience-title">
@@ -102,21 +102,23 @@
 
         <article class="case" id="dongfang-tool-monitoring" aria-labelledby="dongfang-tool-title">
           <header class="case-heading">
-            <p class="case-context">东方电气 · 课题组合作</p>
+            <p class="case-context">东方电气 · 课题组合作 · 项目工程师</p>
             <h3 id="dongfang-tool-title">大型机床刀具监控系统</h3>
           </header>
           <p class="case-summary">系统利用主轴电流和振动信号监测加工负荷与刀具异常。我以驻地工程师身份参与现场实施与算法调试支持。</p>
           <ul class="contributions">
             <li><strong>现场数据与调试</strong>　跟踪镗床加工过程中的负荷曲线，记录报警与误报，协助调试过载和磨损判定参数。</li>
-            <li><strong>系统联调与算法调研</strong>　参与传感器、机床 PLC I/O、数据采集和上位机展示的联调，调研基于机器学习的刀具状态识别方案。</li>
+            <li><strong>状态识别研究</strong>　处理主轴电流与振动信号并提取特征，结合 LSTM 分析，围绕多机型、多工序加工中的刀具状态监控开展自适应建模与在线维护研究。</li>
+            <li><strong>系统联调</strong>　参与传感器、机床 PLC I/O、数据采集和上位机展示的联调。</li>
           </ul>
         </article>
 
-        <article class="case" id="dongfang-multi-axis" aria-labelledby="dongfang-multi-axis-title">
+        <article class="case" id="dongfang-multi-machine" aria-labelledby="dongfang-multi-machine-title">
           <header class="case-heading">
-            <p class="case-context">东方电机 · 课题组合作</p>
-            <h3 id="dongfang-multi-axis-title">多轴加工</h3>
+            <p class="case-context">东方电气 · 国家重点研发计划 · 子课题负责人</p>
+            <h3 id="dongfang-multi-machine-title">多机协同制造技术</h3>
           </header>
+          <p class="case-summary">开展多机制造系统坐标系高效标定与精度控制系统的研发，工作包含水平坐标系标定、在线监测与精度反馈功能实现。</p>
         </article>
       </section>
 
