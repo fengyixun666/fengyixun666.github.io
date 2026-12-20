@@ -3,181 +3,314 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="冯一洵，华中科技大学机械工程硕士在读。关注具身智能与世界动作模型，分享 Fast-WAM 仿真复现和 LingBot-VA UR5 真机部署。">
-  <meta name="theme-color" content="#f6f7f6">
+  <meta name="description" content="冯一洵，华中科技大学机械工程硕士在读。关注具身智能与世界动作模型，展示 Fast-WAM、LingBot-VA 与工业制造项目。">
+  <meta name="theme-color" content="#f3f6fa">
   <link rel="canonical" href="https://fengyixun666.github.io/">
-  <link rel="stylesheet" href="./style.css">
-  <title>冯一洵 · 具身智能与机器人操作</title>
+  <link rel="stylesheet" href="./style.css?v=29bd6457d814">
+  <script src="./site.js?v=2934e73d7754" defer></script>
+  <title>冯一洵 | 具身智能与机器人学习</title>
 </head>
 <body id="top">
   <a class="skip-link" href="#about">跳到主要内容</a>
   <header class="site-header">
     <nav class="wrap nav" aria-label="主导航">
-      <a class="brand" href="#top">冯一洵</a>
+      <a class="brand" href="#top">冯一洵 <span>· Yixun Feng</span></a>
       <div class="nav-links">
-        <a href="#about">关于</a>
-        <a href="#experience">研发经历</a>
-        <a href="#demos">项目演示</a>
-        <a href="#education">教育与荣誉</a>
+        <a href="#about" aria-current="location">关于</a>
+        <a href="#experience">项目经历</a>
+        <a href="#education">教育</a>
+        <a href="#honors">荣誉</a>
         <a href="#skills">技能</a>
       </div>
-      <a class="github-link" href="https://github.com/fengyixun666">GitHub ↗</a>
+      <a class="nav-github" href="https://github.com/fengyixun666">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
 
-  <div class="wrap page-layout">
-    <aside class="profile" aria-labelledby="profile-name">
-      <img class="portrait" src="./assets/portrait.webp" width="319" height="450" alt="冯一洵">
-      <div class="profile-info">
-        <p class="profile-name" id="profile-name">冯一洵</p>
-        <p class="affiliation">华中科技大学<br>机械工程硕士在读 · 2028 届</p>
-        <p class="availability">求职方向 · 具身智能算法实习</p>
-        <a class="profile-link" href="mailto:yixun_feng@163.comGitHub">yixun_feng@163.comGitHub</a>
+  <div class="wrap layout">
+    <aside class="sidebar" aria-label="个人资料与项目导航">
+      <div class="profile-card">
+        <div class="portrait-area">
+          <img class="portrait" src="./assets/portrait.webp?v=e92b64c945b3" width="480" height="480" alt="冯一洵在户外">
+        </div>
+        <div class="profile-info">
+          <h2>冯一洵</h2>
+          <p class="name-en">Yixun Feng</p>
+          <p class="affiliation">华中科技大学<br>机械科学与工程学院<br>机械工程硕士 · 2028 届</p>
+          <p class="availability"><span aria-hidden="true"></span> 寻找具身智能算法实习</p>
+          <div class="contact-links">
+            <a href="mailto:yixun_feng@163.com" class="email-link">yixun_feng@163.com</a>
+            <a href="https://github.com/fengyixun666">GitHub · fengyixun666 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
       </div>
+      <nav class="project-nav" aria-label="项目直达">
+        <h2>项目直达</h2>
+        <a href="#fast-wam"><span>Fast-WAM</span><small>仿真 · 推理消融</small></a>
+        <a href="#lingbot-va"><span>LingBot-VA</span><small>真机 · 后训练与部署</small></a>
+        <a href="#dongfang-multi-machine"><span>多机协同制造技术</span><small>东方电气 · 国家重点研发计划</small></a>
+        <a href="#dongfang-tool-monitoring"><span>大型机床刀具监控</span><small>东方电气 · 工业状态监测</small></a>
+      </nav>
     </aside>
 
     <main>
-      <section class="intro" id="about" aria-labelledby="about-title">
-        <h1 id="about-title">机器人操作与世界动作模型</h1>
-        <p>我是华中科技大学机械工程硕士生冯一洵，关注机器人怎样用视觉观测生成动作，以及怎样把模型接进真实控制闭环。</p>
-        <p>我在 LIBERO 上复现 Fast-WAM 并分析显式生成未来视频的开销，也为 UR5 采集双相机示教，后训练 LingBot-VA 并完成真机评测。课题组与东方电气的合作项目涉及刀具状态监控和多机协同制造。</p>
+      <section class="about panel" id="about" aria-labelledby="about-title">
+        <div class="about-heading">
+          <p class="eyebrow">关于我 <span>ABOUT</span></p>
+          <h1 id="about-title">具身智能与世界动作模型</h1>
+        </div>
+        <p>我是华中科技大学机械工程专业硕士生冯一洵，研究兴趣是世界模型、世界动作模型（WAM）与 VLA，尤其关注从视觉预测到机器人动作执行的完整链路。</p>
+        <p>我的实践覆盖 LIBERO 仿真评测、模型后训练、双相机数据采集和 UR5 真机闭环控制，同时在课题组承担工业制造领域的研发与工程实施任务。</p>
+        <ul class="interest-tags" aria-label="研究兴趣">
+          <li>World Action Models</li><li>VLA</li><li>Robot Learning</li><li>Embodied AI</li>
+        </ul>
       </section>
 
-      <section class="section" id="experience" aria-labelledby="experience-title">
-        <h2 id="experience-title">研发经历</h2>
+      <section id="experience" class="projects-section" aria-labelledby="experience-title">
+        <header class="section-heading">
+          <div>
+            <p class="eyebrow">PROJECT EXPERIENCE</p>
+            <h2 id="experience-title">项目经历</h2>
+          </div>
+          <span class="section-note">仿真评测 · 真机闭环 · 工业合作</span>
+        </header>
 
-        <article class="case" id="lingbot-va" aria-labelledby="lingbot-title">
-          <header class="case-heading">
-            <p class="case-context">UR5 真机 · 双物体顺序分拣</p>
-            <h3 id="lingbot-title">LingBot-VA｜双相机后训练与闭环部署</h3>
+        <article id="fast-wam" class="project panel fastwam" aria-labelledby="fastwam-title">
+          <header class="project-header">
+            <div>
+              <p class="project-context"><span class="context-dot"></span> 世界动作模型 / 仿真</p>
+              <h3 id="fastwam-title">Fast-WAM</h3>
+              <p class="project-subtitle">世界动作模型仿真复现与推理消融分析</p>
+            </div>
+            <a class="project-button" href="https://github.com/fengyixun666/Fast-WAM-LIBERO">GitHub 项目日志 <span aria-hidden="true">↗</span></a>
           </header>
+          <p class="project-intro">基于 Fast-WAM 的公开权重和视频、动作双专家架构，在 LIBERO 复现策略表现，通过性能拆解和配对实验分析显式预测未来视频的收益与代价。</p>
+
           <dl class="metrics">
-            <div><dt>双相机示教</dt><dd>65 <small>条</small></dd></div>
-            <div><dt>真机按序完成</dt><dd>13<span>/</span>20 <small>轮</small></dd></div>
-            <div><dt>离线单段预测与缓存更新</dt><dd>0.981 <small>秒</small></dd></div>
+            <div><dt>LIBERO 成功率</dt><dd>97.15<small>%</small></dd><dd class="metric-detail">1,943 / 2,000 轮</dd></div>
+            <div><dt>完整模型调用</dt><dd>92.38 <small>ms</small></dd><dd class="metric-detail">单张 A800 · 文本预编码</dd></div>
+            <div><dt>核心计算加速</dt><dd>11.23<small>×</small></dd><dd class="metric-detail">视觉 KV 缓存与编译</dd></div>
           </dl>
-          <ul class="contributions">
-            <li><strong>数据与后训练</strong>　采集 65 条双相机示教，按轨迹划分为 60 训、5 验。适配动作接口，用 FSDP2 全参微调 5B 级共享骨干。</li>
-            <li><strong>首段动作排障</strong>　定位训练与推理的补零顺序差异。统一处理之后，25 组离线配对回放中的平均首点误差从 22.58 降至 9.26 mm。</li>
-            <li><strong>真机评估</strong>　接通观测回传和动作执行，结合全局、腕部两路录像核对物体与放置顺序。固定台架的 20 轮中包含 1 轮人为扰动。</li>
-          </ul>
-          <div class="links">
-            <a href="https://github.com/fengyixun666/LingBot-VA-UR5">项目仓库 ↗</a>
-            <a href="https://github.com/fengyixun666/LingBot-VA-UR5/blob/main/data/trials.csv">逐轮记录 ↗</a>
-            <a href="#ur5-demo">看真机演示 ↓</a>
+
+          <div class="case-media" id="demos">
+            <div class="subheading">
+              <h4>实验展示</h4>
+              <a href="https://github.com/fengyixun666/Fast-WAM-LIBERO/blob/main/docs/media.md" class="text-link">完整录像索引 ↗</a>
+            </div>
+            <div class="media-grid">
+              <figure class="media-card" id="libero-demo">
+                <video controls playsinline preload="none" poster="./assets/fastwam-pairs.webp" aria-label="Fast-WAM 配对试次回放">
+                  <source src="./assets/libero-comparison.mp4" type="video/mp4">
+                  <a href="./assets/libero-comparison.mp4">打开配对试次录像</a>
+                </video>
+                <figcaption><strong>首帧 vs. 显式视频</strong><p>11 对结果不同的试次，保留外部与腕部视角，左列首帧条件，右列生成视频。</p></figcaption>
+              </figure>
+              <figure class="media-card">
+                <video controls playsinline preload="none" poster="./assets/fastwam-prediction.webp" aria-label="Fast-WAM 预测画面与仿真观测">
+                  <source src="./assets/fastwam-prediction.mp4" type="video/mp4">
+                  <a href="./assets/fastwam-prediction.mp4">打开预测对照录像</a>
+                </video>
+                <figcaption><strong>预测画面与仿真观测</strong><p>Long 任务 8，试次 5。上排为局部预测窗口，下排为仿真实际画面。</p></figcaption>
+              </figure>
+            </div>
+            <details class="extra-results">
+              <summary>查看 LIBERO 四套件结果与消融曲线</summary>
+              <div class="extra-content">
+                <a href="./assets/fastwam-suites.webp"><img src="./assets/fastwam-suites.webp" loading="lazy" alt="Spatial 487/500，Object 499/500，Goal 483/500，Long 474/500 的真实仿真首末帧"></a>
+                <p>四套件合计 2,000 轮。每列为一个成功样本的首末帧。<a href="https://github.com/fengyixun666/Fast-WAM-LIBERO/blob/main/assets/tradeoffs.svg">去噪步数与重规划消融曲线 ↗</a></p>
+              </div>
+            </details>
           </div>
+          <div class="case-grid">
+            <div class="work">
+              <h4>我的工作</h4>
+              <div class="work-item"><h5>基准复现与源码分析</h5><p>搭建 LIBERO 评测环境，使用 4 张 A800 完成 40 个任务、每个任务 50 轮评测。结合模型源码研究 MoT 双专家、注意力掩码与首帧 KV 复用，并回放分析 57 次失败。</p></div>
+              <div class="work-item"><h5>延迟拆解与推理优化</h5><p>分段测量 VAE、文本编码、首帧缓存和动作去噪，核验 KV Cache 与 CUDA Graph 收益。对 Goal、Long 的 1,400 轮消融中，5 步去噪调用耗时 62.69 ms，完成 192/200 轮。</p></div>
+              <div class="work-item"><h5>显式未来预测消融</h5><p>在 Goal 和 Long 套件固定 Optional-IDM 权重、任务和初始状态，配对比较 200 组试次（共 400 轮）。</p></div>
+            </div>
+            <div class="insight">
+              <h4>未来视频生成的实际开销</h4>
+              <p class="figure-subtitle">同一 Optional-IDM 权重 · 单张 A800 · 文本预编码</p>
+              <div class="bar-comparison">
+                <div class="bar-label"><strong>首帧条件</strong><span>132.19 ms</span></div>
+                <div class="bar-track"><span class="bar-fill" style="--value:31.15%"></span></div>
+                <div class="bar-label second-bar"><strong>显式生成视频</strong><span>424.31 ms</span></div>
+                <div class="bar-track"><span class="bar-fill alt" style="--value:100%"></span></div>
+              </div>
+              <div class="pair-results">
+                <div><span>首帧条件</span><strong>192/200</strong></div>
+                <div><span>视频 + 动作</span><strong>193/200</strong></div>
+              </div>
+              <p class="insight-text">200 对试次中，6 次由失败变成功，5 次由成功变失败。净增 1 次成功，视频模式的模型调用耗时约为 3.21 倍。两条路径采用不同编译选项。</p>
+              <a class="text-link" href="https://github.com/fengyixun666/Fast-WAM-LIBERO/blob/main/data/tasks.csv">查看配对结果 ↗</a>
+            </div>
+          </div>
+
+          <figure class="method-figure">
+            <img src="./assets/fastwam-attention.svg" width="1120" height="376" loading="lazy" alt="当前帧经过 5B 视频专家，30 层 K/V 缓存供 1B 动作专家进行十步去噪">
+            <figcaption>Fast-WAM 原版推理路径。复用当前帧的 30 层视觉 K/V，每次生成 32 个动作，执行 10 个后重新观测。<a href="https://github.com/fengyixun666/Fast-WAM-LIBERO/blob/main/docs/architecture.md">模型与注意力掩码 ↗</a></figcaption>
+          </figure>
+
+          <footer class="project-footer">
+            <ul class="tags" aria-label="技术栈"><li>MoT</li><li>DiT</li><li>KV Cache</li><li>CUDA Graph</li><li>LIBERO / MuJoCo</li></ul>
+            <div class="project-links"><a href="https://arxiv.org/abs/2603.16666">原论文 ↗</a><a href="https://github.com/fengyixun666/Fast-WAM-LIBERO/blob/main/docs/engineering.zh-CN.md">工程复盘 ↗</a></div>
+          </footer>
         </article>
 
-        <article class="case" id="fast-wam" aria-labelledby="fastwam-title">
-          <header class="case-heading">
-            <p class="case-context">LIBERO 仿真 · 基准复现与推理消融</p>
-            <h3 id="fastwam-title">Fast-WAM｜未来视频生成的推理开销</h3>
+        <article id="lingbot-va" class="project panel lingbot" aria-labelledby="lingbot-title">
+          <header class="project-header">
+            <div>
+              <p class="project-context"><span class="context-dot"></span> 世界动作模型 / 真机</p>
+              <h3 id="lingbot-title">LingBot-VA</h3>
+              <p class="project-subtitle">UR5 双相机后训练与真机闭环</p>
+            </div>
+            <a class="project-button" href="https://github.com/fengyixun666/LingBot-VA-UR5">GitHub 项目日志 <span aria-hidden="true">↗</span></a>
           </header>
+          <p class="project-intro">完成从双相机 UR5 示教数据、动作表示与 VAE 特征提取，到共享骨干全参数微调、推理服务及真实机械臂控制的完整流程。任务按红柱入棕盒、绿柱入黑盒的顺序计分。</p>
+
           <dl class="metrics">
-            <div><dt>主评测轮次</dt><dd>2,000</dd></div>
-            <div><dt>LIBERO 成功率</dt><dd>97.15<small>%</small></dd></div>
-            <div><dt>单张 A800 完整模型调用</dt><dd>92.38 <small>ms</small></dd></div>
+            <div><dt>双相机示教数据</dt><dd>65 <small>条</small></dd><dd class="metric-detail">60 条训练 / 5 条验证</dd></div>
+            <div><dt>同步真机评测</dt><dd>65<small>%</small></dd><dd class="metric-detail">13/20 轮按序完成</dd></div>
+            <div><dt>离线单段推理</dt><dd>0.981 <small>s</small></dd><dd class="metric-detail">含服务器 KV 更新</dd></div>
           </dl>
-          <ul class="contributions">
-            <li><strong>基准复现</strong>　用公开权重跑完 LIBERO 四套件，40 个任务各评测 50 轮，成功 1,943 轮。</li>
-            <li><strong>耗时拆解</strong>　分段测量首帧 KV 缓存和 CUDA Graph 编译的收益。92.38 ms 对应原版模型的预编码文本配置，计时范围为一次完整模型调用。</li>
-            <li><strong>配对消融</strong>　固定 Optional-IDM 权重，按任务和初始状态配对，在 Goal 和 Long 两套件比较首帧条件与显式生成视频。</li>
-          </ul>
-          <div class="table-wrap">
-            <table>
-              <caption>Optional-IDM 同权重对照</caption>
-              <thead><tr><th scope="col">推理方式</th><th scope="col">成功轮次</th><th scope="col">模型调用</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">首帧条件</th><td>192 / 200</td><td>132.19 ms</td></tr>
-                <tr><th scope="row">显式生成视频</th><td>193 / 200</td><td>424.31 ms</td></tr>
-              </tbody>
-            </table>
+
+          <div class="case-media">
+            <div class="subheading">
+              <h4>真机闭环与评测</h4>
+              <a href="https://github.com/fengyixun666/LingBot-VA-UR5/blob/main/docs/media.md" class="text-link">完整录像索引 ↗</a>
+            </div>
+            <div class="media-grid">
+              <figure class="media-card" id="ur5-demo">
+                <video controls playsinline preload="none" poster="./assets/lingbot-va.webp" aria-label="LingBot-VA 同步真机双物体分拣">
+                  <source src="./assets/ur5-trials.mp4" type="video/mp4">
+                  <a href="./assets/ur5-trials.mp4">打开同步真机录像</a>
+                </video>
+                <figcaption><strong>同步真机分拣</strong><p>四轮代表案例，包含按序成功、重抓、误放与到达段数上限。录像节选省略段间等待。</p></figcaption>
+              </figure>
+              <figure class="media-card">
+                <a class="result-image" href="./assets/ur5-outcomes.webp"><img src="./assets/ur5-outcomes.webp" alt="第 1 轮绿柱入盒，第 10 轮误放黄星，第 17 轮仍持绿柱"></a>
+                <figcaption><strong>实物结果核对</strong><p>不同终止状态的双机位画面。结合夹爪与位置记录核对实际放置物体。</p></figcaption>
+              </figure>
+            </div>
+
           </div>
-          <div class="links">
-            <a href="https://github.com/fengyixun666/Fast-WAM-LIBERO">项目仓库 ↗</a>
-            <a href="https://github.com/fengyixun666/Fast-WAM-LIBERO/blob/main/data/tasks.csv">逐任务结果 ↗</a>
-            <a href="#libero-demo">看仿真对照 ↓</a>
+
+          <div class="case-grid">
+            <div class="work">
+              <h4>我的工作</h4>
+              <div class="work-item"><h5>数据对齐与分布式后训练</h5><p>采集 65 条双视角示教，将末端 XYZ 与夹爪映射至 30 维动作接口，转为 LeRobot v2.1。用 FSDP2 全参训练 5B 级共享骨干，累计更新 300 步。</p></div>
+              <div class="work-item"><h5>模型选型与首段排障</h5><p>比较 10 个检查点，选择 step 260、视频 CFG=1、视频/动作去噪 3/5 步上机。离线单段预测与 KV 更新由 1.833 s 降至 0.981 s。修复补零顺序后，25 组离线配对的平均首点误差从 22.58 mm 降至 9.26 mm。</p></div>
+              <div class="work-item"><h5>闭环推理与实物判分</h5><p>搭建 WebSocket 同步闭环，执行后由双相机回传观测并更新 KV 缓存。按物体和放置顺序逐轮复核录像，成功轮中含 1 轮人为扰动。</p></div>
+            </div>
+            <div class="insight">
+              <h4>20 轮真机结果</h4>
+              <p class="figure-subtitle">固定台架及指令，改变物体摆位 · step 260 · 同步组</p>
+              <div class="result-bar" aria-label="13 轮按序完成，3 轮达到段数上限，3 轮执行中止，1 轮抓错目标">
+                <span class="success" style="--count:13"></span><span class="limited" style="--count:3"></span><span class="stopped" style="--count:3"></span><span class="wrong" style="--count:1"></span>
+              </div>
+              <ul class="result-legend">
+                <li><span><i class="success"></i>按序完成</span><strong>13 轮</strong></li>
+                <li><span><i class="limited"></i>达到段数上限</span><strong>3 轮</strong></li>
+                <li><span><i class="stopped"></i>执行中止</span><strong>3 轮</strong></li>
+                <li><span><i class="wrong"></i>抓错目标</span><strong>1 轮</strong></li>
+              </ul>
+              <p class="insight-text">20 轮均放好红柱，17 轮带起绿柱，13 轮按序完成。日志记录了 14 次黑盒区松爪，其中 1 轮实际放入黄色星形干扰物。</p>
+              <a href="https://github.com/fengyixun666/LingBot-VA-UR5/blob/main/data/trials.csv" class="text-link">查看逐轮数据 ↗</a>
+            </div>
           </div>
+
+          <div class="case-media">
+            <div class="development-heading">
+              <h4>从早期联调到异步推理</h4>
+            </div>
+            <div class="media-grid">
+              <figure class="media-card">
+                <video controls playsinline preload="none" poster="./assets/ur5-step60.webp" aria-label="LingBot-VA step 60 早期预测与实拍对照">
+                  <source src="./assets/ur5-step60.mp4" type="video/mp4">
+                  <a href="./assets/ur5-step60.mp4">打开早期联调录像</a>
+                </video>
+                <figcaption><strong>step 60 · 首次联调</strong><p>模型预测红柱被抬起，实拍仍在桌面。结合留出示教中的定位误差，初步判断欠拟合并继续后训练。</p></figcaption>
+              </figure>
+              <figure class="media-card">
+                <video controls playsinline preload="none" poster="./assets/ur5-async.webp" aria-label="LingBot-VA 异步提前规划真机演示">
+                  <source src="./assets/ur5-async.mp4" type="video/mp4">
+                  <a href="./assets/ur5-async.mp4">打开异步推理录像</a>
+                </video>
+                <figcaption><strong>step 260 · 异步提前规划</strong><p>在执行当前段时预测未来观测并规划下一段。该次完成分拣的首末目标间隔为 37.27 s。</p></figcaption>
+              </figure>
+            </div>
+            <figure class="method-figure execution-figure">
+              <img src="./assets/lingbot-execution.svg" width="1120" height="376" loading="lazy" alt="同步和异步执行时序图，同步组 853 次跨段平均 3236.9 毫秒，异步 113 次平均 66.5 毫秒">
+              <figcaption>同步闭环在观测回传后规划下一段；异步路径利用 FDM 提前预测下一段起始画面。平均跨段指令间隔来自两个独立测试组。</figcaption>
+            </figure>
+            <div class="evolution-note">
+              <strong>异步测试记录</strong>
+              <p>4 次运行共 113 次换段，跨段指令间隔平均 66.5 ms。3 次完整任务尝试中 1 次按序完成、2 次中止；另有 1 次短测。同步组的 13/20 单独统计。</p>
+              <a class="text-link" href="https://github.com/fengyixun666/LingBot-VA-UR5/blob/main/docs/async.md">异步方法与记录 ↗</a>
+            </div>
+          </div>
+          <footer class="project-footer">
+            <ul class="tags"><li>UR5</li><li>FSDP2</li><li>LeRobot</li><li>WebSocket</li><li>Autoregressive KV</li></ul>
+            <div class="project-links"><a href="https://arxiv.org/abs/2601.21998">原论文 ↗</a><a href="https://github.com/fengyixun666/LingBot-VA-UR5/blob/main/docs/engineering.zh-CN.md">工程复盘 ↗</a></div>
+          </footer>
         </article>
 
-        <article class="case" id="dongfang-tool-monitoring" aria-labelledby="dongfang-tool-title">
-          <header class="case-heading">
-            <p class="case-context">东方电气 · 课题组合作 · 项目工程师</p>
-            <h3 id="dongfang-tool-title">大型机床刀具监控系统</h3>
-          </header>
-          <p class="case-summary">系统利用主轴电流和振动信号监测加工负荷与刀具异常。我以驻地工程师身份参与现场实施与算法调试支持。</p>
-          <ul class="contributions">
-            <li><strong>现场数据与调试</strong>　跟踪镗床加工过程中的负荷曲线，记录报警与误报，协助调试过载和磨损判定参数。</li>
-            <li><strong>状态识别研究</strong>　处理主轴电流与振动信号并提取特征，结合 LSTM 分析，围绕多机型、多工序加工中的刀具状态监控开展自适应建模与在线维护研究。</li>
-            <li><strong>系统联调</strong>　参与传感器、机床 PLC I/O、数据采集和上位机展示的联调。</li>
-          </ul>
-        </article>
-
-        <article class="case" id="dongfang-multi-machine" aria-labelledby="dongfang-multi-machine-title">
-          <header class="case-heading">
-            <p class="case-context">东方电气 · 国家重点研发计划 · 子课题负责人</p>
-            <h3 id="dongfang-multi-machine-title">多机协同制造技术</h3>
-          </header>
-          <p class="case-summary">开展多机制造系统坐标系高效标定与精度控制系统的研发，工作包含水平坐标系标定、在线监测与精度反馈功能实现。</p>
-        </article>
-      </section>
-
-      <section class="section" id="demos" aria-labelledby="demos-title">
-        <h2 id="demos-title">项目演示</h2>
-        <div class="demo-grid">
-          <figure class="demo" id="ur5-demo">
-            <video controls playsinline preload="none" poster="./assets/lingbot-va.webp" aria-label="LingBot-VA 双视角真机分拣">
-              <source src="./assets/ur5-trials.mp4" type="video/mp4">
-              <a href="./assets/ur5-trials.mp4">打开真机录像</a>
-            </video>
-            <figcaption>
-              <h3>LingBot-VA｜UR5 顺序分拣</h3>
-              <p>四轮代表性案例，左侧全局相机，右侧腕部相机。</p>
-              <a href="https://github.com/fengyixun666/LingBot-VA-UR5/blob/main/docs/media.md">录像索引 ↗</a>
-            </figcaption>
-          </figure>
-          <figure class="demo" id="libero-demo">
-            <video controls playsinline preload="none" poster="./assets/fast-wam.webp" aria-label="Fast-WAM 仿真配对结果回放">
-              <source src="./assets/libero-comparison.mp4" type="video/mp4">
-              <a href="./assets/libero-comparison.mp4">打开仿真录像</a>
-            </video>
-            <figcaption>
-              <h3>Fast-WAM｜配对试次回放</h3>
-              <p>11 对结果发生变化的试次。左侧为首帧条件，右侧为显式生成视频。</p>
-              <a href="https://github.com/fengyixun666/Fast-WAM-LIBERO/blob/main/docs/media.md">录像索引 ↗</a>
-            </figcaption>
-          </figure>
+        <div class="industry-heading">
+          <h3>产业合作项目</h3>
+          <span>东方电气 · 课题组合作</span>
+        </div>
+        <div class="industry-grid">
+          <article class="industry panel" id="dongfang-multi-machine">
+            <p class="project-context">国家重点研发计划</p>
+            <h3>多机协同制造技术</h3>
+            <p class="industry-role">东方电气 · 子课题负责人</p>
+            <p>多机制造系统坐标系高效标定与精度控制系统研发，工作涵盖：</p>
+            <ul><li>水平坐标系标定</li><li>在线监测功能实现</li><li>精度反馈功能实现</li></ul>
+          </article>
+          <article class="industry panel" id="dongfang-tool-monitoring">
+            <p class="project-context">工业设备状态监测</p>
+            <h3>大型机床刀具监控系统</h3>
+            <p class="industry-role">东方电气 · 项目工程师</p>
+            <p>围绕多机型、多工序长时序加工数据开展刀具异常状态识别与自适应建模。</p>
+            <ul><li>主轴电流与振动信号处理、特征工程</li><li>LSTM 实时分析与刀具状态监控</li><li>现场数据采集与 PLC I/O 联调</li></ul>
+          </article>
         </div>
       </section>
 
-      <section class="section" id="education" aria-labelledby="education-title">
-        <h2 id="education-title">教育与荣誉</h2>
+      <section class="other-section" id="education" aria-labelledby="education-title">
+        <header class="section-heading"><div><p class="eyebrow">EDUCATION</p><h2 id="education-title">教育背景</h2></div></header>
         <div class="education-grid">
-          <div>
-            <h3>教育背景</h3>
-            <ul class="education">
-              <li><strong>华中科技大学</strong><span>机械工程 · 硕士在读</span></li>
-              <li><strong>太原理工大学</strong><span>机械设计制造及其自动化 · 本科</span></li>
-            </ul>
-          </div>
-          <div>
-            <h3>部分荣誉</h3>
-            <ul class="honors">
-              <li>研究生学业奖学金二等奖（2 次）</li>
-              <li>第十六届全国大学生数学竞赛（非数 A 类）省级一等奖</li>
-              <li>第十一届全国大学生机械创新设计大赛省级三等奖</li>
-            </ul>
-          </div>
+          <article class="education-card panel">
+            <div class="school-mark" aria-hidden="true">HUST</div>
+            <div><h3>华中科技大学</h3><p>机械科学与工程学院 · 机械工程硕士在读</p><p class="school-meta">2028 届 · GPA 3.70 · 专业前 20%</p><p class="school-courses">机器人学、智能制造系统、制造装备智能化控制技术</p></div>
+          </article>
+          <article class="education-card panel">
+            <div class="school-mark" aria-hidden="true">TYUT</div>
+            <div><h3>太原理工大学</h3><p>机械设计制造及其自动化 · 本科 · 卓越工程师计划</p><p class="school-meta">GPA 3.65 · 专业前 20%</p><p class="school-courses">机电一体化系统设计、机电传动与控制</p></div>
+          </article>
         </div>
       </section>
 
-      <section class="section" id="skills" aria-labelledby="skills-title">
-        <h2 id="skills-title">技能</h2>
-        <dl class="skills-list">
-          <div><dt>机器人操作</dt><dd>UR5、双相机示教、真机闭环、MuJoCo / LIBERO</dd></div>
-          <div><dt>模型与训练</dt><dd>世界动作模型、Flow Matching、DiT、PyTorch / FSDP2</dd></div>
-          <div><dt>推理与评测</dt><dd>KV Cache、CUDA Graph、推理延迟拆解、配对消融</dd></div>
-        </dl>
+      <section class="other-section" id="honors" aria-labelledby="honors-title">
+        <header class="section-heading"><div><p class="eyebrow">AWARDS</p><h2 id="honors-title">荣誉奖励</h2></div></header>
+        <div class="panel honors-panel">
+          <ul class="honors">
+            <li><span>研究生学业奖学金</span><strong>二等奖 · 2 次</strong></li>
+            <li><span>第十六届全国大学生数学竞赛（非数 A 类）</span><strong>省级一等奖</strong></li>
+            <li><span>第十一届全国大学生机械创新设计大赛</span><strong>省级三等奖</strong></li>
+            <li><span>中国大学生计算机设计大赛（人工智能应用）</span><strong>省级优秀奖</strong></li>
+            <li><span>本科生单项奖学金、优秀学生奖学金</span><strong>1 次 / 2 次</strong></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="other-section" id="skills" aria-labelledby="skills-title">
+        <header class="section-heading"><div><p class="eyebrow">TECHNICAL SKILLS</p><h2 id="skills-title">专业技能</h2></div></header>
+        <div class="panel skill-grid">
+          <div><h3>WAM 与 VLA</h3><p>世界动作模型、动作条件视频预测、显式/隐式预测、π 系列 VLA 架构。</p></div>
+          <div><h3>生成式模型</h3><p>DDPM / DDIM、VAE、DiT、CFG、Flow Matching、Rectified Flow。</p></div>
+          <div><h3>模型训练与推理</h3><p>Python、PyTorch、FSDP2、KV Cache、CUDA Graph、延迟分析与消融。</p></div>
+          <div><h3>机器人与工程实践</h3><p>UR5、双相机遥操与数据采集、LIBERO、MuJoCo、ROS、Linux。</p></div>
+        </div>
       </section>
     </main>
   </div>
