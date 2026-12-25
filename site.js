@@ -56,6 +56,9 @@ const chapters = {
     [20.17, "滑落后重抓"],
     [37.27, "误放黄星"],
     [44.07, "仍持绿柱"]
+  ],
+  "ur5-early-video": [
+    [6, "回看第 8 段 · 预测与实拍"]
   ]
 };
 
@@ -86,7 +89,7 @@ for (const [id, clips] of Object.entries(chapters)) {
   function markClip() {
     const position = video.currentTime;
     clips.forEach(([start], index) => {
-      const end = id === "libero-demo" ? start + 6 : clips[index + 1]?.[0] ?? Infinity;
+      const end = id === "libero-demo" ? start + 6 : clips[index + 1]?.[0] ?? video.duration;
       const current = !video.ended && position >= start && position < end;
       const button = controls.children[index];
       if (current) button.setAttribute("aria-current", "time");

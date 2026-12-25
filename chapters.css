@@ -28,6 +28,11 @@
   font: 600 11px/1.3 ui-monospace, monospace;
 }
 
+.clip-links button:only-child {
+  grid-column: 1 / -1;
+  justify-content: center;
+}
+
 .clip-links button:is(:hover, :focus-visible, [aria-current]) {
   background: var(--topic-soft, #eaf2ff);
   color: var(--topic, #245b99);

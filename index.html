@@ -7,9 +7,9 @@
   <meta name="theme-color" content="#f3f6fa">
   <link rel="icon" href="mark.svg">
   <link rel="canonical" href="https://fengyixun666.github.io/">
-  <link rel="stylesheet" href="./style.css?v=435201992630">
-  <link rel="stylesheet" href="./chapters.css?v=13aa73af3543">
-  <script src="./site.js?v=90388a581279" defer></script>
+  <link rel="stylesheet" href="./style.css?v=5ca1de7300b9">
+  <link rel="stylesheet" href="./chapters.css?v=b86e9ddb9610">
+  <script src="./site.js?v=6011f5b5c0ca" defer></script>
   <title>冯一洵 | 具身智能与机器人学习</title>
 </head>
 <body id="top">
@@ -165,74 +165,125 @@
             </div>
             <a class="project-button" href="https://github.com/fengyixun666/Fast-WAM-LIBERO">GitHub 项目日志 <span aria-hidden="true">↗</span></a>
           </header>
-          <p class="project-intro"><strong>每次规划前，值得先生成未来视频吗？</strong> 我用公开权重复现了 LIBERO 四套件，再用相同的 Optional-IDM 权重比较两条推理路径。在 200 对试次中，生成视频多成功 1 轮，模型调用耗时约为首帧模式的 3.21 倍。</p>
+          <p class="project-intro"><strong>规划动作之前，值得先生成未来视频吗？</strong> 我先复现 Fast-WAM，再用同一份 Optional-IDM 权重做配对实验。在 200 对试次中，生成视频净增 1 次成功，模型调用耗时达到首帧模式的 3.21 倍。</p>
 
           <dl class="metrics">
-            <div><dt>LIBERO 成功率</dt><dd>97.15<small>%</small></dd><dd class="metric-detail">1,943 / 2,000 轮</dd></div>
-            <div><dt>完整模型调用</dt><dd>92.38 <small>ms</small></dd><dd class="metric-detail">单张 A800 · 文本预编码</dd></div>
-            <div><dt>核心计算加速</dt><dd>11.23<small>×</small></dd><dd class="metric-detail">视觉 KV 缓存与编译</dd></div>
+            <div><dt>LIBERO 主评测</dt><dd>97.15<small>%</small></dd><dd class="metric-detail">1,943 / 2,000 轮</dd></div>
+            <div><dt>原版模型调用</dt><dd>92.38 <small>ms</small></dd><dd class="metric-detail">单张 A800 · 文本预编码</dd></div>
+            <div><dt>核心计算加速</dt><dd>11.23<small>×</small></dd><dd class="metric-detail">首帧缓存与编译</dd></div>
           </dl>
 
-          <div class="case-media" id="demos">
-            <div class="subheading">
-              <h4>实验展示</h4>
-              <a href="https://github.com/fengyixun666/Fast-WAM-LIBERO/blob/main/docs/media.md" class="text-link">完整录像索引 ↗</a>
+          <nav class="case-nav" aria-label="Fast-WAM 研究内容">
+            <a href="#fast-benchmark">基准复现</a>
+            <a href="#fast-timing">延迟拆解</a>
+            <a href="#demos">变体对照与录像</a>
+            <a href="#fast-ablation">超参消融</a>
+          </nav>
+
+          <section class="study" id="fast-benchmark">
+            <h4>基准复现与失败回放</h4>
+            <div class="study-grid">
+              <div class="story">
+                <p>我把原版权重的采样偏移设为 <code>sigma_shift=5.0</code>，用 4 张 A800 并行评测 LIBERO 四套件。40 项任务各跑 50 轮，成功率为 <strong>97.15%</strong>，与<a href="https://arxiv.org/pdf/2603.16666#page=8">论文表 2</a> 的 97.6% 相差 0.45 个百分点。</p>
+                <p>我按任务和初始状态核对了 2,019 段录像，识别出续跑时重复录制的 19 段。57 轮失败均为超时，其中 26 轮来自 Long。</p>
+                <p>我挑出失败集中的任务逐帧回放，发现子任务顺序颠倒、抓空后悬停和机械臂自遮挡等现象。例如白杯上盘后，小臂遮住了下一步要抓的布丁，夹爪在两个目标间反复移动。</p>
+              </div>
+              <figure class="media-card">
+                <a class="zoomable" href="./assets/fastwam-suites.webp" aria-label="放大查看四套件评测结果">
+                  <img src="./assets/fastwam-suites.webp" width="1120" height="714" loading="lazy" alt="Spatial 487/500，Object 499/500，Goal 483/500，Long 474/500">
+                </a>
+                <figcaption>每列展示一轮成功操作的起点与终点，列顶数字统计该套件全部 500 轮。<a href="https://github.com/fengyixun666/Fast-WAM-LIBERO/blob/main/data/recordings.csv">录像核对表 ↗</a></figcaption>
+              </figure>
             </div>
-            <div class="media-grid">
-              <figure class="media-card" id="libero-demo">
-                <video controls playsinline preload="none" poster="./assets/fastwam-pairs.webp" aria-label="Fast-WAM 配对试次回放">
+          </section>
+
+          <section class="study" id="fast-timing">
+            <h4>一次视觉编码，如何支撑十步动作去噪？</h4>
+            <p>我沿着 5B 视频专家和 1B 动作专家的 MoT 联合注意力，核对了当前帧、未来帧和动作之间的 <strong>3 × 3 分块因果掩码</strong>。当前帧只读取自身，动作只读取当前帧和动作。因此，推理时可以跳过未来帧生成，在十步去噪中复用首帧的 30 层 K/V。</p>
+            <figure class="method-figure">
+              <a class="zoomable" href="./assets/fastwam-attention.svg" aria-label="放大查看注意力机制示意图">
+                <img src="./assets/fastwam-attention.svg" width="1120" height="376" loading="lazy" alt="首帧经过视频专家一次，30 层视觉 K/V 供动作专家复用十步">
+              </a>
+              <figcaption>原版一次预测 32 个动作点，默认执行前 10 个，再用新观测重新规划。<a href="https://github.com/fengyixun666/Fast-WAM-LIBERO/blob/main/docs/architecture.md">查看掩码读取关系 ↗</a></figcaption>
+            </figure>
+            <p>我用 CUDA Event 分别计时文本编码、VAE 图像编码、视觉预填（Prefill）和动作去噪。固定原版权重与 10 步去噪，在单张 A800 上预热 5 次后取 20 次均值。</p>
+            <table class="experiment">
+              <caption>缓存与编译分别节省了多少时间？</caption>
+              <thead><tr><th scope="col">计时范围与改动</th><th scope="col">改动前</th><th scope="col">改动后</th><th scope="col">加速</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">核心计算 · 首帧 KV Cache</th><td>850.69 ms</td><td>468.34 ms</td><td>1.82×</td></tr>
+                <tr><th scope="row">动作去噪 · 启用编译</th><td>426.20 ms</td><td>59.57 ms</td><td>7.16×</td></tr>
+                <tr><th scope="row">核心计算 · 缓存与编译</th><td>850.69 ms</td><td>75.78 ms</td><td>11.23×</td></tr>
+                <tr><th scope="row">完整调用 · 有缓存时启用编译</th><td>484.85 ms</td><td>92.38 ms</td><td>5.25×</td></tr>
+              </tbody>
+            </table>
+            <p class="study-note">编译使用 torch.compile 与 CUDA Graph。核心计算含视觉预填和动作去噪，完整调用使用预编码文本。倍率按原始均值计算。<a href="https://github.com/fengyixun666/Fast-WAM-LIBERO/blob/main/data/timing.csv">分项计时 ↗</a></p>
+          </section>
+
+          <section class="study" id="demos">
+            <div class="subheading">
+              <h4>同一份权重，哪些试次改变了结果？</h4>
+              <a class="text-link" href="https://github.com/fengyixun666/Fast-WAM-LIBERO/blob/main/docs/media.md">录像索引 ↗</a>
+            </div>
+            <p>原版只用首帧就能规划动作。为了单独考察生成未来视频的收益，我换用支持两种推理模式的 Optional-IDM 权重，在 Goal 和 Long 上按任务与初始状态配对，共跑 400 轮。白杯与布丁任务中，两种模式都是 10 次成功 9 次，但失败的初始场景不同。</p>
+            <div class="study-grid">
+              <figure class="media-card wide-video" id="libero-demo">
+                <video controls playsinline preload="none" poster="./assets/fastwam-pairs.webp" aria-label="Fast-WAM 首帧与显式视频模式的 11 对试次回放">
                   <source src="./assets/libero-comparison.mp4" type="video/mp4">
                   <a href="./assets/libero-comparison.mp4">打开配对试次录像</a>
                 </video>
-                <figcaption><strong>首帧 vs. 显式视频</strong><p>左列直接预测动作，右列先生成视频。看白杯任务的第 2 和第 9 次试验，成功的一侧刚好相反。</p></figcaption>
+                <figcaption><strong>左侧直接出动作，右侧先生成视频</strong><p>白杯任务的试次 2 只有左侧成功，试次 9 只有右侧成功。下方可跳到这两轮及双壶任务的对应片段。</p></figcaption>
               </figure>
+              <div class="insight">
+                <h5>200 对试次中的 11 对结果翻转</h5>
+                <p class="figure-subtitle">单张 A800 · 文本已编码 · 两种模式编译选项有差异</p>
+                <div class="bar-label"><strong>首帧条件 · 192/200</strong><span>132.19 ms</span></div>
+                <div class="bar-track"><span class="bar-fill" style="--value:31.15%"></span></div>
+                <div class="bar-label second-bar"><strong>生成视频 · 193/200</strong><span>424.31 ms</span></div>
+                <div class="bar-track"><span class="bar-fill alt" style="--value:100%"></span></div>
+                <p>生成视频后，6 轮从失败变成功，5 轮从成功变失败。对应的调用耗时为同权重首帧模式的 <strong>3.21×</strong>，为原版 Fast-WAM（92.38 ms）的 <strong>4.59×</strong>。</p>
+                <a class="text-link" href="https://github.com/fengyixun666/Fast-WAM-LIBERO/blob/main/data/tasks.csv">逐任务结果 ↗</a>
+              </div>
+            </div>
+            <div class="study-grid comparison">
+              <div class="story">
+                <h5>额外计算花在哪里？</h5>
+                <p>首帧模式只处理 98 个视觉 token。视频模式每步处理 294 个，经过 10 步视频去噪和 1 次预填，5B 视频专家累计处理 3,234 个 token，按序列长度推算为首帧模式的 <strong>33 倍</strong>。</p>
+                <p>我按重规划窗口对齐预测画面与仿真观测，再核对壶是否真的移到灶上。结合 200 对试次的结果，我会在这组任务中优先用首帧模式。结果也与论文提出的解释相符，即视频监督的主要收益可能来自训练阶段。</p>
+              </div>
               <figure class="media-card">
-                <video controls playsinline preload="none" poster="./assets/fastwam-prediction.webp" aria-label="Fast-WAM 预测画面与仿真观测">
+                <video controls playsinline preload="none" poster="./assets/fastwam-prediction.webp" aria-label="双壶上灶的未来预测与实际观测">
                   <source src="./assets/fastwam-prediction.mp4" type="video/mp4">
                   <a href="./assets/fastwam-prediction.mp4">打开预测对照录像</a>
                 </video>
-                <figcaption><strong>预测画面与仿真观测</strong><p>双壶上灶任务，第 5 次试验。上排为模型预测，下排为仿真观测。留意第二只壶是否随夹爪移动。</p></figcaption>
+                <figcaption>双壶上灶 · 试次 5。上排是预测，下排是仿真观测。可以对照第二只壶与夹爪的相对位置。</figcaption>
               </figure>
             </div>
-            <details class="extra-results">
-              <summary>查看 LIBERO 四套件结果与消融曲线</summary>
-              <div class="extra-content">
-                <a class="zoomable" href="./assets/fastwam-suites.webp" aria-label="放大查看四套件评测结果"><img src="./assets/fastwam-suites.webp" loading="lazy" alt="Spatial 487/500，Object 499/500，Goal 483/500，Long 474/500 的真实仿真首末帧"></a>
-                <p>四套件合计 2,000 轮。每列为一个成功样本的首末帧。<a href="https://github.com/fengyixun666/Fast-WAM-LIBERO/blob/main/assets/tradeoffs.svg">去噪步数与重规划消融曲线 ↗</a></p>
-              </div>
-            </details>
-          </div>
-          <div class="case-grid">
-            <div class="work">
-              <h4>我的工作</h4>
-              <div class="work-item"><h5>基准复现与源码分析</h5><p>搭建 LIBERO 评测环境，使用 4 张 A800 完成 40 个任务、每个任务 50 轮评测。结合模型源码研究 MoT 双专家、注意力掩码与首帧 KV 复用，并回放分析 57 次失败。</p></div>
-              <div class="work-item"><h5>延迟拆解与推理优化</h5><p>分段测量 VAE、文本编码、首帧缓存和动作去噪，核验 KV Cache 与 CUDA Graph 收益。对 Goal、Long 的 1,400 轮消融中，5 步去噪调用耗时 62.69 ms，完成 192/200 轮。</p></div>
-              <div class="work-item"><h5>显式未来预测消融</h5><p>在 Goal 和 Long 套件固定 Optional-IDM 权重、任务和初始状态，配对比较 200 组试次（共 400 轮）。</p></div>
-            </div>
-            <div class="insight">
-              <h4>未来视频生成的实际开销</h4>
-              <p class="figure-subtitle">同一 Optional-IDM 权重 · 单张 A800 · 文本预编码</p>
-              <div class="bar-comparison">
-                <div class="bar-label"><strong>首帧条件</strong><span>132.19 ms</span></div>
-                <div class="bar-track"><span class="bar-fill" style="--value:31.15%"></span></div>
-                <div class="bar-label second-bar"><strong>显式生成视频</strong><span>424.31 ms</span></div>
-                <div class="bar-track"><span class="bar-fill alt" style="--value:100%"></span></div>
-              </div>
-              <div class="pair-results">
-                <div><span>首帧条件</span><strong>192/200</strong></div>
-                <div><span>视频 + 动作</span><strong>193/200</strong></div>
-              </div>
-              <p class="insight-text">200 对试次中，6 次由失败变成功，5 次由成功变失败。净增 1 次成功，视频模式的模型调用耗时约为 3.21 倍。两条路径采用不同编译选项。</p>
-              <a class="text-link" href="https://github.com/fengyixun666/Fast-WAM-LIBERO/blob/main/data/tasks.csv">查看配对结果 ↗</a>
-            </div>
-          </div>
+          </section>
 
-          <figure class="method-figure">
-            <a class="zoomable" href="./assets/fastwam-attention.svg" aria-label="放大查看注意力机制示意图">
-              <img src="./assets/fastwam-attention.svg" width="1120" height="376" loading="lazy" alt="当前帧经过 5B 视频专家，30 层 K/V 缓存供 1B 动作专家进行十步去噪">
-            </a>
-            <figcaption>Fast-WAM 原版推理路径。复用当前帧的 30 层视觉 K/V，每次生成 32 个动作，执行 10 个后重新观测。<a href="https://github.com/fengyixun666/Fast-WAM-LIBERO/blob/main/docs/architecture.md">模型与注意力掩码 ↗</a></figcaption>
-          </figure>
+          <section class="study" id="fast-ablation">
+            <h4>超参消融 · 模型算几步，机械臂走几步？</h4>
+            <p>我在 Goal 和 Long 上分别改变去噪步数、重规划间隔和采样偏移。7 个新配置各测 200 轮，共 <strong>1,400 轮</strong>，共用预跑中同任务的 191/200 作为基线。</p>
+            <div class="study-grid">
+              <div class="story">
+                <h5>去噪步数与模型耗时</h5>
+                <p>从 10 步减至 5 步，调用耗时由 92.38 降至 <strong>62.69 ms</strong>，提速 1.47×。5 步组完成 192/200 轮（96.0%）。</p>
+                <h5>采样偏移影响去噪时间点</h5>
+                <p>固定其他参数，sigma_shift 为 5.0 和 1.0 时分别成功 191 和 190 轮。我保留与原版权重匹配的 5.0。</p>
+              </div>
+              <div class="insight">
+                <h5>重规划间隔与任务成功率</h5>
+                <dl class="sweep">
+                  <div><dt>5 步</dt><dd>91.0%</dd></div>
+                  <div class="best"><dt>10 步</dt><dd>95.5%</dd></div>
+                  <div><dt>16 步</dt><dd>93.0%</dd></div>
+                  <div><dt>32 步</dt><dd>89.0%</dd></div>
+                </dl>
+                <p>成功率呈倒 U 型，间隔 10 步时最高。缩至 5 步时低 4.5 个百分点，可能与不同可行轨迹间的频繁切换有关。32 步整段开环执行时失去中途纠偏机会，低 6.5 个百分点。</p>
+                <a class="text-link" href="https://github.com/fengyixun666/Fast-WAM-LIBERO/blob/main/assets/tradeoffs.svg">完整消融曲线 ↗</a>
+              </div>
+            </div>
+          </section>
 
           <footer class="project-footer">
             <ul class="tags" aria-label="技术栈"><li>MoT</li><li>DiT</li><li>KV Cache</li><li>CUDA Graph</li><li>LIBERO / MuJoCo</li></ul>
@@ -245,95 +296,166 @@
             <div>
               <p class="project-context"><span class="context-dot"></span> 世界动作模型 / 真机</p>
               <h3 id="lingbot-title">LingBot-VA</h3>
-              <p class="project-subtitle">UR5 双相机后训练与真机闭环</p>
+              <p class="project-subtitle">UR5 双相机后训练与真机闭环部署</p>
             </div>
             <a class="project-button" href="https://github.com/fengyixun666/LingBot-VA-UR5">GitHub 项目日志 <span aria-hidden="true">↗</span></a>
           </header>
-          <p class="project-intro"><strong>机械臂能从四件物体中挑出两件，按顺序放进指定盒子吗？</strong> 我用手柄采集双相机示教，微调 5B 级模型，并接入 UR5 控制系统。先把红柱放进棕盒，再把绿柱放进黑盒，才记为成功。</p>
+          <p class="project-intro"><strong>把红柱放进棕盒，再把绿柱放进黑盒。</strong> 我从采集双相机示教开始，把 LingBot-VA 适配到 UR5。第一次上机时，模型预测已经抓起红柱，实物却还在桌面。继续训练并调整推理配置后，机器人在 20 轮同步评测中按序完成了 13 轮。</p>
 
           <dl class="metrics">
-            <div><dt>双相机示教数据</dt><dd>65 <small>条</small></dd><dd class="metric-detail">60 条训练 / 5 条验证</dd></div>
+            <div><dt>双相机示教</dt><dd>65 <small>条</small></dd><dd class="metric-detail">60 条训练 / 5 条验证</dd></div>
             <div><dt>同步真机评测</dt><dd>65<small>%</small></dd><dd class="metric-detail">13/20 轮按序完成</dd></div>
-            <div><dt>离线单段推理</dt><dd>0.981 <small>s</small></dd><dd class="metric-detail">含服务器 KV 更新</dd></div>
+            <div><dt>离线单段推理</dt><dd>0.981 <small>s</small></dd><dd class="metric-detail">本地预测与 KV 更新</dd></div>
           </dl>
 
-          <div class="case-media">
-            <div class="subheading">
-              <h4>真机闭环与评测</h4>
-              <a href="https://github.com/fengyixun666/LingBot-VA-UR5/blob/main/docs/media.md" class="text-link">完整录像索引 ↗</a>
+          <nav class="case-nav" aria-label="LingBot-VA 研究内容">
+            <a href="#ur5-training">数据与后训练</a>
+            <a href="#ur5-first-run">首次上机</a>
+            <a href="#ur5-selection">离线选型</a>
+            <a href="#ur5-evaluation">真机评测</a>
+            <a href="#ur5-async">异步推理</a>
+          </nav>
+
+          <section class="study" id="ur5-training">
+            <h4>从双相机示教到全参数微调</h4>
+            <div class="study-grid">
+              <div class="story">
+                <h5>数据对齐</h5>
+                <p>我用手柄遥操 UR5，同步采集全局与腕部画面、末端目标和夹爪指令。固定手腕朝向后，将 XYZ 和夹爪指令映射到 30 维接口的第 0、1、2、28 通道，其余通道屏蔽动作损失。</p>
+                <p>按完整轨迹划分训练集和验证集，转换成 LeRobot v2.1。用流式 VAE 单独编码首帧，之后每 4 帧提取一个潜帧。</p>
+                <a class="text-link" href="https://github.com/fengyixun666/LingBot-VA-UR5/blob/main/adapter/actions.py">动作映射实现 ↗</a>
+              </div>
+              <div class="story">
+                <h5>分布式后训练</h5>
+                <p>我用 FSDP2 对 5B 级共享骨干做全参微调。长序列触发显存溢出后，启用 CPU 卸载、逐微步同步梯度，并让 CPU 和 GPU 分别通过 Gloo 和 NCCL 通信。</p>
+                <p>训练分阶段使用 2 至 6 张 A800。最后 80 步用 <strong>4 张 A800，梯度累积 6 次</strong>，维持全局批量 24，累计更新 300 步。</p>
+                <a class="text-link" href="https://github.com/fengyixun666/LingBot-VA-UR5/blob/main/docs/training.md">分阶段训练配置 ↗</a>
+              </div>
             </div>
-            <div class="media-grid">
-              <figure class="media-card" id="ur5-demo">
-                <video controls playsinline preload="none" poster="./assets/lingbot-va.webp" aria-label="LingBot-VA 同步真机双物体分拣">
+          </section>
+
+          <section class="study" id="ur5-first-run">
+            <h4>首次上机 · 预测中抓起了红柱，真机却抓空了</h4>
+            <div class="study-grid">
+              <figure class="media-card" id="ur5-early-video">
+                <video controls playsinline preload="none" poster="./assets/ur5-step60.webp" aria-label="第 60 步权重早期预测与真机观测">
+                  <source src="./assets/ur5-step60.mp4" type="video/mp4">
+                  <a href="./assets/ur5-step60.mp4">打开首次上机录像</a>
+                </video>
+                <figcaption><strong>第 8 段末尾 · 约 6.9 秒</strong><p>上排是模型预测，下排是每段末尾的实拍。看红柱是否跟着夹爪离开桌面。</p></figcaption>
+              </figure>
+              <div class="story">
+                <h5>抓取位置和闭爪时机要一起看</h5>
+                <p>我用 step 60 权重联调，逐段对比预测与双机位实拍。机械臂实际在偏离目标的位置合爪，红柱留在桌上。预测中的红柱却先随夹爪抬起，下一段又出现在桌面。</p>
+                <p>在 5 条留出示教上，闭爪 F1 达到 <strong>85.75%</strong>，末端目标 XYZ 逐轴平均绝对误差仍有 <strong>68.67 mm</strong>。即使闭爪时机正确，位置偏差也会造成抓空。</p>
+                <p>我初步怀疑训练不足，于是继续微调，并同时比较后续权重的位置误差、闭爪 F1 和推理耗时。</p>
+                <p>后续回放还发现，误差对历史动作很敏感。固定 step 260 的标准配置，把历史预测换成与录像匹配的示教动作，逐轴误差从 58.39 mm 降至 4.92 mm。<a href="https://github.com/fengyixun666/LingBot-VA-UR5/blob/main/docs/engineering.zh-CN.md">历史动作对照 ↗</a></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="study" id="ur5-selection">
+            <h4>离线选型 · 为什么用 step 260 上机？</h4>
+            <p>我在相同的 5 条留出示教上比较 10 个检查点。回放使用示教录像和模型预测的动作历史，固定视频 CFG 为 5，视频与动作分别去噪 5 步和 10 步。</p>
+            <div class="study-grid">
+              <div class="story">
+                <table class="experiment">
+                  <caption>先比较权重</caption>
+                  <thead><tr><th scope="col">训练步数</th><th scope="col">XYZ MAE</th><th scope="col">闭爪 F1</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">220</th><td>51.97 mm</td><td>80.52%</td></tr>
+                    <tr class="selected"><th scope="row">260</th><td>58.39 mm</td><td>84.09%</td></tr>
+                    <tr><th scope="row">300</th><td>64.21 mm</td><td>79.06%</td></tr>
+                  </tbody>
+                </table>
+                <p>step 220 定位误差最低，但连续抓放还要把握闭爪时机。step 260 的闭爪 F1 比它高 3.57 个百分点。与最后的 step 300 相比，step 260 位置误差低 <strong>5.82 mm</strong>，闭爪 F1 高 <strong>5.03 个百分点</strong>。</p>
+              </div>
+              <div class="story">
+                <table class="experiment">
+                  <caption>再固定 step 260 调整推理配置</caption>
+                  <thead><tr><th scope="col">视频 CFG</th><th scope="col">视频 / 动作步数</th><th scope="col">单段耗时</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">5</th><td>5 / 10</td><td>1.833 s</td></tr>
+                    <tr><th scope="row">1</th><td>5 / 10</td><td>1.402 s</td></tr>
+                    <tr class="selected"><th scope="row">1</th><td>3 / 5</td><td>0.981 s</td></tr>
+                  </tbody>
+                </table>
+                <p>只把视频 CFG 从 5 调到 1，省去无条件分支，单段耗时降至 <strong>1.402 s</strong>。再减少两路去噪步数，降至 <strong>0.981 s</strong>。这里计时的是服务器本地预测和 KV 缓存更新。</p>
+              </div>
+            </div>
+            <p class="study-note">正式上机采用 step 260、CFG 1、视频 3 步和动作 5 步。该配置的离线位置误差为 55.44 mm，闭爪 F1 为 87.92%。<a href="https://github.com/fengyixun666/LingBot-VA-UR5/blob/main/data/offline.csv">查看 18 组离线实验 ↗</a></p>
+          </section>
+
+          <section class="study" id="ur5-evaluation">
+            <div class="subheading">
+              <h4>真机闭环 · 按物体和放置顺序逐轮判分</h4>
+              <a href="https://github.com/fengyixun666/LingBot-VA-UR5/blob/main/docs/media.md" class="text-link">录像索引 ↗</a>
+            </div>
+            <p>我用 WebSocket 连接 Windows 控制电脑和 A800 推理服务。每段执行完，电脑回传两路实拍，服务器据此更新 KV 缓存并预测下一段。上机前，我统一了训练和推理的补零顺序。25 组离线配对中，首个有效目标与示教首点的平均距离从 22.58 降至 9.26 mm。</p>
+            <div class="study-grid">
+              <figure class="media-card wide-video" id="ur5-demo">
+                <video controls playsinline preload="none" poster="./assets/lingbot-va.webp" aria-label="UR5 同步闭环顺序分拣与失败案例">
                   <source src="./assets/ur5-trials.mp4" type="video/mp4">
                   <a href="./assets/ur5-trials.mp4">打开同步真机录像</a>
                 </video>
-                <figcaption><strong>同步真机分拣</strong><p>四轮代表案例，包含按序成功、重抓、误放与到达段数上限。录像节选省略段间等待。</p></figcaption>
+                <figcaption><strong>左侧全局相机，右侧腕部相机</strong><p>节选省略段间等待。第 2 轮绿柱滑落后，机械臂重新定位、抓取并放入黑盒。</p></figcaption>
               </figure>
-              <figure class="media-card">
-                <a class="result-image zoomable" href="./assets/ur5-outcomes.webp" aria-label="放大查看三组真机终态"><img src="./assets/ur5-outcomes.webp" alt="第 1 轮绿柱入盒，第 10 轮误放黄星，第 17 轮仍持绿柱"></a>
-                <figcaption><strong>实物结果核对</strong><p>左图第 1 轮放对绿柱，中图第 10 轮误放黄星，右图第 17 轮到达盒口时仍夹着绿柱。</p></figcaption>
-              </figure>
-            </div>
-
-          </div>
-
-          <div class="case-grid">
-            <div class="work">
-              <h4>我的工作</h4>
-              <div class="work-item"><h5>数据对齐与分布式后训练</h5><p>采集 65 条双视角示教，将末端 XYZ 与夹爪映射至 30 维动作接口，转为 LeRobot v2.1。用 FSDP2 全参训练 5B 级共享骨干，累计更新 300 步。</p></div>
-              <div class="work-item"><h5>模型选型与首段排障</h5><p>比较 10 个检查点，选择 step 260、视频 CFG=1、视频/动作去噪 3/5 步上机。离线单段预测与 KV 更新由 1.833 s 降至 0.981 s。修复补零顺序后，25 组离线配对的平均首点误差从 22.58 mm 降至 9.26 mm。</p></div>
-              <div class="work-item"><h5>闭环推理与实物判分</h5><p>搭建 WebSocket 同步闭环，执行后由双相机回传观测并更新 KV 缓存。按物体和放置顺序逐轮复核录像，成功轮中含 1 轮人为扰动。</p></div>
-            </div>
-            <div class="insight">
-              <h4>20 轮真机结果</h4>
-              <p class="figure-subtitle">固定台架及指令，改变物体摆位 · step 260 · 同步组</p>
-              <div class="result-bar" aria-label="13 轮按序完成，3 轮达到段数上限，3 轮执行中止，1 轮抓错目标">
-                <span class="success" style="--count:13"></span><span class="limited" style="--count:3"></span><span class="stopped" style="--count:3"></span><span class="wrong" style="--count:1"></span>
+              <div class="insight">
+                <h5>同步评测 · 20 轮</h5>
+                <p class="figure-subtitle">固定台架与任务指令，改变物体摆位</p>
+                <div class="result-bar" aria-hidden="true">
+                  <span class="success" style="--count:13"></span><span class="limited" style="--count:3"></span><span class="stopped" style="--count:3"></span><span class="wrong" style="--count:1"></span>
+                </div>
+                <ul class="result-legend">
+                  <li><span><i class="success"></i>按序完成</span><strong>13 轮</strong></li>
+                  <li><span><i class="limited"></i>达到段数上限</span><strong>3 轮</strong></li>
+                  <li><span><i class="stopped"></i>执行中止</span><strong>3 轮</strong></li>
+                  <li><span><i class="wrong"></i>抓错目标</span><strong>1 轮</strong></li>
+                </ul>
+                <p>20 轮都放好了红柱，17 轮带起绿柱，最终 13 轮按序完成（65%）。其中第 13 轮在受到人为扰动后仍然完成了任务。</p>
+                <a class="text-link" href="https://github.com/fengyixun666/LingBot-VA-UR5/blob/main/data/trials.csv">逐轮数据 ↗</a>
               </div>
-              <ul class="result-legend">
-                <li><span><i class="success"></i>按序完成</span><strong>13 轮</strong></li>
-                <li><span><i class="limited"></i>达到段数上限</span><strong>3 轮</strong></li>
-                <li><span><i class="stopped"></i>执行中止</span><strong>3 轮</strong></li>
-                <li><span><i class="wrong"></i>抓错目标</span><strong>1 轮</strong></li>
-              </ul>
-              <p class="insight-text">20 轮均放好红柱，17 轮带起绿柱，13 轮按序完成。日志记录了 14 次黑盒区松爪，其中 1 轮实际放入黄色星形干扰物。</p>
-              <a href="https://github.com/fengyixun666/LingBot-VA-UR5/blob/main/data/trials.csv" class="text-link">查看逐轮数据 ↗</a>
             </div>
-          </div>
-
-          <div class="case-media">
-            <div class="development-heading">
-              <h4>从早期联调到异步推理</h4>
-            </div>
-            <div class="media-grid">
+            <div class="study-grid comparison">
+              <div class="story">
+                <h5>14 次在黑盒上方松爪，为什么只算 13 次成功？</h5>
+                <p>我把控制日志与双相机录像逐轮对齐。第 10 轮触发了松爪标志，实际放进去的是黄色星形干扰物。第 17 轮虽然到了盒口，绿柱仍在夹爪里。核对实物才能分辨这两种失败。</p>
+                <a class="text-link" href="https://github.com/fengyixun666/LingBot-VA-UR5/blob/main/docs/evaluation.md">判分规则 ↗</a>
+              </div>
               <figure class="media-card">
-                <video controls playsinline preload="none" poster="./assets/ur5-step60.webp" aria-label="LingBot-VA step 60 早期预测与实拍对照">
-                  <source src="./assets/ur5-step60.mp4" type="video/mp4">
-                  <a href="./assets/ur5-step60.mp4">打开早期联调录像</a>
-                </video>
-                <figcaption><strong>step 60 · 首次联调</strong><p>模型预测红柱被抬起，实拍仍在桌面。结合留出示教中的定位误差，初步判断欠拟合并继续后训练。</p></figcaption>
+                <a class="zoomable" href="./assets/ur5-outcomes.webp" aria-label="放大查看三组真机终态">
+                  <img src="./assets/ur5-outcomes.webp" width="1120" height="700" loading="lazy" alt="第 1 轮绿柱入盒，第 10 轮误放黄星，第 17 轮仍持绿柱">
+                </a>
+                <figcaption>从左到右依次是按序完成、放错物体和到达盒口后仍持有绿柱。下排腕部视角可核对目标。</figcaption>
               </figure>
-              <figure class="media-card">
-                <video controls playsinline preload="none" poster="./assets/ur5-async.webp" aria-label="LingBot-VA 异步提前规划真机演示">
+            </div>
+          </section>
+
+          <section class="study" id="ur5-async">
+            <h4>异步推理 · 如何减少连续动作之间的停顿？</h4>
+            <p>离线单段计算已经低于 1 秒，真机仍会在换段时停顿。我拆解 833 个有后续请求的常规段，发现一次同步请求周期平均为 4.290 秒，其中预测往返 1.147 秒、执行约 1.115 秒、缓存更新往返 2.028 秒。</p>
+            <figure class="method-figure">
+              <a class="zoomable" href="./assets/lingbot-execution.svg" aria-label="放大查看同步与异步执行时序图">
+                <img src="./assets/lingbot-execution.svg" width="1120" height="376" loading="lazy" alt="同步组 853 次跨段平均间隔 3236.9 毫秒，异步组 113 次平均间隔 66.5 毫秒">
+              </a>
+              <figcaption>我让服务器在机械臂执行当前段时，用前向动力学模型（FDM）预测段末观测，提前规划下一段。新实拍传回后再更新历史。</figcaption>
+            </figure>
+            <div class="study-grid comparison">
+              <figure class="media-card panoramic">
+                <video controls playsinline preload="none" poster="./assets/ur5-async.webp" aria-label="异步提前规划下的 UR5 真机分拣">
                   <source src="./assets/ur5-async.mp4" type="video/mp4">
                   <a href="./assets/ur5-async.mp4">打开异步推理录像</a>
                 </video>
-                <figcaption><strong>step 260 · 异步提前规划</strong><p>在执行当前段时预测未来观测并规划下一段。该次完成分拣的首末目标间隔为 37.27 s。</p></figcaption>
+                <figcaption>异步第 4 次运行。完成分拣的 560 个目标从首条到末条写入相隔 37.27 秒。</figcaption>
               </figure>
+              <div class="story">
+                <h5>跨段指令间隔接近 15 Hz 下发节拍</h5>
+                <p>从上一段末条指令到下一段首条指令，同步组 853 次换段平均间隔 3,236.9 ms，异步组 113 次平均 <strong>66.5 ms</strong>。</p>
+                <p>异步组含 1 次短测和 3 次完整任务尝试，1 次按序完成，2 次中止。这组实验检验指令连续性，单独统计。</p>
+                <a class="text-link" href="https://github.com/fengyixun666/LingBot-VA-UR5/blob/main/docs/async.md">异步方法与记录 ↗</a>
+              </div>
             </div>
-            <figure class="method-figure execution-figure">
-              <a class="zoomable" href="./assets/lingbot-execution.svg" aria-label="放大查看同步与异步执行时序图">
-                <img src="./assets/lingbot-execution.svg" width="1120" height="376" loading="lazy" alt="同步和异步执行时序图，同步组 853 次跨段平均 3236.9 毫秒，异步 113 次平均 66.5 毫秒">
-              </a>
-              <figcaption>同步闭环在观测回传后规划下一段；异步路径利用 FDM 提前预测下一段起始画面。平均跨段指令间隔来自两个独立测试组。</figcaption>
-            </figure>
-            <div class="evolution-note">
-              <strong>异步测试记录</strong>
-              <p>4 次运行共 113 次换段，跨段指令间隔平均 66.5 ms。其中 1 次为短测，3 次完整任务尝试中有 1 次按序完成、2 次中止。同步组的 13/20 单独统计。</p>
-              <a class="text-link" href="https://github.com/fengyixun666/LingBot-VA-UR5/blob/main/docs/async.md">异步方法与记录 ↗</a>
-            </div>
-          </div>
+          </section>
           <footer class="project-footer">
             <ul class="tags"><li>UR5</li><li>FSDP2</li><li>LeRobot</li><li>WebSocket</li><li>Autoregressive KV</li></ul>
             <div class="project-links"><a href="https://arxiv.org/abs/2601.21998">原论文 ↗</a><a href="https://github.com/fengyixun666/LingBot-VA-UR5/blob/main/docs/engineering.zh-CN.md">工程复盘 ↗</a></div>
