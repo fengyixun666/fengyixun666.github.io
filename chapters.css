@@ -1,0 +1,47 @@
+.clip-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.clip-links button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 5px 8px;
+  border: 1px solid var(--line, #dbe4ef);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--body, #344964);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+}
+
+.clip-links button span {
+  color: var(--topic, #245b99);
+  font: 600 11px/1.3 ui-monospace, monospace;
+}
+
+.clip-links button:is(:hover, :focus-visible, [aria-current]) {
+  background: var(--topic-soft, #eaf2ff);
+  color: var(--topic, #245b99);
+  border-color: currentColor;
+}
+
+.clip-links button[aria-current] {
+  font-weight: 700;
+}
+
+@media (pointer: coarse) {
+  .clip-links button { min-height: 44px; }
+}
+
+@media (max-width: 360px) {
+  .clip-links button { flex-direction: column; gap: 2px; }
+}
