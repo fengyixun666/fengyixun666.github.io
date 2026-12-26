@@ -1,0 +1,48 @@
+<div class="wrap layout">
+  <aside class="identity" aria-label="个人资料">
+    <img class="portrait" src="./assets/portrait.webp" width="480" height="480" alt="冯一洵在户外">
+    <div class="identity-copy">
+      <h2>冯一洵 <span lang="en">Yixun Feng</span></h2>
+      <p class="affiliation"><strong>华中科技大学</strong><br>机械科学与工程学院<br>机械工程硕士在读 · 2028 届</p>
+      <span class="availability">寻找具身智能算法实习</span>
+      <div class="contact-links">
+        <div class="email-row">
+          <a class="email-link" href="mailto:yixun_feng@163.com">{{mail}}yixun_feng@163.com</a>
+          <button type="button" class="copy-email" aria-label="复制邮箱地址" title="复制邮箱地址" hidden>{{copy}}</button>
+          <span class="copy-status" role="status"></span>
+        </div>
+        <a href="https://github.com/fengyixun666">{{github}}fengyixun666 {{external}}</a>
+      </div>
+    </div>
+    <nav class="shortcuts" aria-label="项目直达">
+      <span>项目直达</span>
+      {{shortcuts}}
+      <a href="#experience">全部项目 {{down}}</a>
+    </nav>
+  </aside>
+
+  <main id="main">
+    <section class="intro" id="about" aria-labelledby="about-title">
+      <h1 id="about-title">关于我</h1>
+      <p class="lead">我用 <strong>65 条自采示教</strong>让 UR5 学会按序分拣，也在 LIBERO 上完成了 <strong>2,000 轮仿真评测</strong>。</p>
+      <p>我关注世界动作模型（WAM）与视觉语言动作模型（VLA）。近期也在探索 Robot-Use Agent（RUA），已复现 <a href="#fast-rua">Fast-RUA</a> 与 <a href="#turborua">TurboRUA</a> 论文中的部分仿真闭环实验。</p>
+      {{featured}}
+      <div class="career-callout">
+        <p>我的意向岗位是<strong>具身智能算法工程师</strong>。我希望加入一个<strong>充满活力且目标明确的机器人团队</strong>。</p>
+        <p>如果您对我的研究或项目感兴趣，欢迎通过 <a href="mailto:yixun_feng@163.com">yixun_feng@163.com</a> 联系我。</p>
+      </div>
+    </section>
+
+
+    {{profile}}
+
+    <section class="section-block" id="experience" aria-labelledby="experience-title">
+      <header class="section-heading">
+        <h2 id="experience-title">项目经历</h2>
+        <span lang="en">Project index</span>
+      </header>
+      {{catalog}}
+    </section>
+    {{explorations}}
+  </main>
+</div>

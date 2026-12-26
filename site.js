@@ -1,152 +1,246 @@
-const header = document.querySelector(".site-header");
-const navigation = [...document.querySelectorAll(".nav-links a")];
-let updatePending = false;
+// Existing résumés may point to a project or a chapter of the old one-page site.
+const routeData = document.getElementById("project-routes");
+const routes = routeData ? JSON.parse(routeData.textContent) : {};
+function followOldLink() {
+  const id = location.hash.slice(1);
+  if (!Object.hasOwn(routes, id)) return false;
+  const destination = routes[id] + (routes[id] === "projects/" + id + ".html" ? "" : "#" + id);
+  location.replace(destination);
+  return true;
+}
+if (!followOldLink()) {
+  addNavigation();
+  addCopyButton();
+  addCatalogFilters();
+  addImageViewer();
+  addDemoPlayer();
+  addPreviewPlayback();
+  document.querySelectorAll("main .media-card").forEach(addChapters);
+  document.querySelector(".case-actions .action")?.addEventListener("click", event => {
+    if (!shouldOpenInPage(event)) return;
+    const target = document.getElementById(event.currentTarget.hash.slice(1));
+    const video = target.querySelector("video");
+    video.play().catch(() => video.focus({ preventScroll: true }));
+  });
+}
+window.addEventListener("hashchange", followOldLink);
 
-function highlightSection() {
-  const offset = header.getBoundingClientRect().height + 48;
-  let active = navigation[0];
-
-  for (const link of navigation) {
-    const section = document.getElementById(link.hash.slice(1));
-    if (section.getBoundingClientRect().top <= offset) {
-      active = link;
+function addNavigation() {
+  const header = document.querySelector(".site-header");
+  const links = [...document.querySelectorAll(".nav-links a, .case-nav a")]
+    .filter(link => link.getAttribute("href").startsWith("#"));
+  const targets = links.map(link => document.getElementById(link.hash.slice(1)));
+  let scheduled = false;
+  function update() {
+    scheduled = false;
+    const threshold = header.offsetHeight + 52;
+    let active = 0;
+    targets.forEach((element, index) => {
+      if (element.getBoundingClientRect().top <= threshold) active = index;
+    });
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
+      active = targets.length - 1;
     }
+    links.forEach((link, index) => {
+      if (index === active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
   }
-
-  for (const link of navigation) {
-    if (link === active) {
-      link.setAttribute("aria-current", "location");
-    } else {
-      link.removeAttribute("aria-current");
-    }
+  function schedule() {
+    if (!scheduled) requestAnimationFrame(update);
+    scheduled = true;
   }
-
-  updatePending = false;
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
+  window.addEventListener("pageshow", schedule);
+  update();
 }
 
-function scheduleHighlight() {
-  if (!updatePending) {
-    updatePending = true;
-    requestAnimationFrame(highlightSection);
+function addCatalogFilters() {
+  const filters = document.querySelector(".filters");
+  if (!filters) return;
+  const groups = [...document.querySelectorAll("[data-category]")];
+  const buttons = [...filters.querySelectorAll("button")];
+  filters.hidden = groups.length < 2;
+  function select(value) {
+    for (const group of groups) {
+      group.hidden = Boolean(value && group.dataset.category !== value);
+    }
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String(button.dataset.filter === value));
+    }
   }
+  for (const button of buttons) {
+    button.addEventListener("click", () => select(button.dataset.filter));
+  }
+  window.addEventListener("hashchange", () => {
+    const entry = document.getElementById(location.hash.slice(1));
+    if (entry?.closest("[data-category][hidden]")) {
+      select("");
+      entry.scrollIntoView();
+    }
+  });
 }
 
-window.addEventListener("scroll", scheduleHighlight, { passive: true });
-window.addEventListener("resize", scheduleHighlight);
-highlightSection();
+function addChapters(figure) {
+  const controls = figure.querySelector(".clip-links");
+  if (!controls) return;
+  const video = figure.querySelector("video");
+  const buttons = [...controls.querySelectorAll("button")];
+  controls.hidden = false;
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      video.currentTime = Number(button.dataset.start);
+      video.play().catch(() => video.focus({ preventScroll: true }));
+    });
+  }
+  function highlight() {
+    buttons.forEach((button, i) => {
+      const end = button.dataset.end ?? buttons[i + 1]?.dataset.start ?? video.duration;
+      if (!video.ended && video.currentTime >= Number(button.dataset.start) && video.currentTime < Number(end)) {
+        button.setAttribute("aria-current", "time");
+      } else {
+        button.removeAttribute("aria-current");
+      }
+    });
+  }
+  video.addEventListener("timeupdate", highlight);
+  video.addEventListener("ended", highlight);
+}
 
 document.addEventListener("play", event => {
-  if (!(event.target instanceof HTMLVideoElement)) return;
-
-  for (const video of document.querySelectorAll("video")) {
-    if (video !== event.target) video.pause();
+  if (!event.target.matches("video[controls]")) return;
+  for (const other of document.querySelectorAll("video[controls]")) {
+    if (other !== event.target) other.pause();
   }
 }, true);
 
-// Start times follow the published media indexes. LIBERO clips last six seconds.
-const chapters = {
-  "libero-demo": [
-    [30, "白杯 · 试次 2"],
-    [36, "白杯 · 试次 9"],
-    [48, "双壶 · 试次 4"],
-    [54, "双壶 · 试次 8"]
-  ],
-  "ur5-demo": [
-    [0, "按序完成"],
-    [20.17, "滑落后重抓"],
-    [37.27, "误放黄星"],
-    [44.07, "仍持绿柱"]
-  ],
-  "ur5-early-video": [
-    [6, "回看第 8 段 · 预测与实拍"]
-  ]
-};
-
-for (const [id, clips] of Object.entries(chapters)) {
-  const figure = document.getElementById(id);
-  const video = figure.querySelector("video");
-  const controls = document.createElement("div");
-  controls.className = "clip-links";
-  controls.setAttribute("role", "group");
-  controls.setAttribute("aria-label", "跳转播放精选片段");
-
-  for (const [start, title] of clips) {
-    const button = document.createElement("button");
-    button.type = "button";
-    const time = document.createElement("span");
-    time.textContent = "0:" + String(Math.floor(start)).padStart(2, "0");
-    button.append(time, title);
-    button.addEventListener("click", () => {
-      video.currentTime = start;
-      video.play().catch(() => {
-        // Keep the native controls accessible if playback is blocked.
-        if (video.paused) video.focus({ preventScroll: true });
-      });
-    });
-    controls.append(button);
-  }
-
-  function markClip() {
-    const position = video.currentTime;
-    clips.forEach(([start], index) => {
-      const end = id === "libero-demo" ? start + 6 : clips[index + 1]?.[0] ?? video.duration;
-      const current = !video.ended && position >= start && position < end;
-      const button = controls.children[index];
-      if (current) button.setAttribute("aria-current", "time");
-      else button.removeAttribute("aria-current");
-    });
-  }
-
-  figure.querySelector("figcaption").append(controls);
-  video.addEventListener("timeupdate", markClip);
-  video.addEventListener("ended", markClip);
-}
-
-const copyEmail = document.querySelector(".copy-email");
-const copyStatus = document.querySelector(".copy-status");
-let clearFeedback;
-
-if (navigator.clipboard?.writeText) {
-  copyEmail.hidden = false;
-  copyEmail.addEventListener("click", async () => {
-    const email = document.querySelector(".email-link");
+function addCopyButton() {
+  const button = document.querySelector(".copy-email");
+  if (!button || !navigator.clipboard?.writeText) return;
+  const status = document.querySelector(".copy-status");
+  const link = document.querySelector(".email-link");
+  let clearFeedback;
+  button.hidden = false;
+  button.addEventListener("click", async () => {
     try {
-      await navigator.clipboard.writeText(email.textContent.trim());
-      copyStatus.textContent = "邮箱已复制";
+      await navigator.clipboard.writeText(link.textContent.trim());
+      status.textContent = "邮箱已复制";
     } catch {
-      const selection = window.getSelection();
-      selection.selectAllChildren(email);
-      copyStatus.textContent = "已选中，请手动复制";
+      window.getSelection().selectAllChildren(link);
+      status.textContent = "已选中，请手动复制";
     }
     clearTimeout(clearFeedback);
-    clearFeedback = setTimeout(() => { copyStatus.textContent = ""; }, 2500);
+    clearFeedback = setTimeout(() => { status.textContent = ""; }, 2500);
   });
 }
 
-const viewer = document.querySelector(".image-viewer");
-if (viewer.showModal) {
-  const enlarged = viewer.querySelector("img");
-  const caption = viewer.querySelector("p");
-  const original = viewer.querySelector("a");
+function setupDialog(dialog) {
+  if (!dialog?.showModal) return false;
+  dialog.querySelector("button").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  });
+  return true;
+}
 
+function shouldOpenInPage(event) {
+  return !(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.defaultPrevented);
+}
+
+function addImageViewer() {
+  const viewer = document.querySelector(".image-viewer");
+  if (!setupDialog(viewer)) return;
   for (const link of document.querySelectorAll(".zoomable")) {
     link.addEventListener("click", event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (!shouldOpenInPage(event)) return;
       event.preventDefault();
-      enlarged.src = link.href;
-      original.href = link.href;
-      caption.textContent = link.querySelector("img").alt;
+      viewer.querySelector("img").src = link.href;
+      viewer.querySelector("a").href = link.href;
+      viewer.querySelector("p").textContent = link.querySelector("img").alt;
       viewer.showModal();
     });
   }
+}
 
-  viewer.querySelector("button").addEventListener("click", () => viewer.close());
-  viewer.addEventListener("click", event => {
-    if (event.target !== viewer) return;
-    const rect = viewer.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right ||
-        event.clientY < rect.top || event.clientY > rect.bottom) {
-      viewer.close();
+function addDemoPlayer() {
+  const dialog = document.querySelector(".screening");
+  if (!setupDialog(dialog)) return;
+  const playlist = dialog.querySelector(".playlist");
+  const player = dialog.querySelector(".player");
+  function play(id) {
+    const selected = playlist.querySelector(`template[data-video="${id}"]`);
+    for (const button of playlist.querySelectorAll("button")) {
+      button.setAttribute("aria-pressed", String(button.dataset.clip === id));
     }
+    player.querySelector("video")?.pause();
+    player.replaceChildren(selected.content.cloneNode(true));
+    addChapters(player.querySelector("figure"));
+    const video = player.querySelector("video");
+    video.play().catch(() => video.focus({ preventScroll: true }));
+  }
+  playlist.addEventListener("click", event => {
+    const choice = event.target.closest("[data-clip]");
+    if (choice) play(choice.dataset.clip);
   });
+  for (const link of document.querySelectorAll("a[data-demo]")) {
+    link.addEventListener("click", event => {
+      if (!shouldOpenInPage(event)) return;
+      event.preventDefault();
+      const template = document.getElementById("demo-" + link.dataset.demo);
+      playlist.replaceChildren(template.content.cloneNode(true));
+      dialog.querySelector(".open-case").href = link.href.split("#")[0];
+      dialog.showModal();
+      play(template.dataset.initial);
+    });
+  }
+  dialog.addEventListener("close", () => {
+    player.querySelector("video")?.pause();
+    player.replaceChildren();
+  });
+}
+
+function addPreviewPlayback() {
+  const clips = [...document.querySelectorAll("video.preview")];
+  if (!clips.length || !window.IntersectionObserver) return;
+  const toggle = document.querySelector(".motion-switch");
+  const dialog = document.querySelector(".screening");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const visible = new Set();
+  let enabled = !reduced.matches && !navigator.connection?.saveData;
+  function sync() {
+    toggle.dataset.playing = String(enabled);
+    toggle.querySelector("span").textContent = enabled ? "暂停预览" : "播放预览";
+    for (const clip of clips) {
+      if (!enabled || document.hidden || dialog.open || !visible.has(clip)) {
+        clip.pause();
+        continue;
+      }
+      if (!clip.src) clip.src = clip.dataset.src;
+      if (clip.paused) clip.play().catch(() => {
+        if (clips.every(item => item.paused) && !dialog.open && !document.hidden && visible.size) {
+          enabled = false;
+          sync();
+        }
+      });
+    }
+  }
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) visible.add(entry.target);
+      else visible.delete(entry.target);
+    }
+    sync();
+  }, { threshold: 0.1 });
+  clips.forEach(clip => observer.observe(clip));
+  toggle.hidden = false;
+  toggle.addEventListener("click", () => { enabled = !enabled; sync(); });
+  reduced.addEventListener("change", () => { enabled = !reduced.matches; sync(); });
+  document.addEventListener("visibilitychange", sync);
+  window.addEventListener("pageshow", sync);
+  new MutationObserver(sync).observe(dialog, { attributes: true, attributeFilter: ["open"] });
+  sync();
 }

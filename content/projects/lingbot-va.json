@@ -1,0 +1,54 @@
+{
+  "order": 10,
+  "headingId": "lingbot-title",
+  "category": "世界动作模型",
+  "title": "LingBot-VA",
+  "subtitle": "UR5 双相机后训练与真机闭环部署",
+  "summary": "从四件物体中选出红柱放进棕盒，再把绿柱放进黑盒。我用 65 条自采示教微调 LingBot-VA，固定台架和指令、改变物体摆位，完成 20 轮同步评测。",
+  "contribution": "我负责双相机采集、动作对齐、分布式微调和真机闭环部署。首次上机抓空后，我对照实拍检查预测漂移，在留出示教上选出 step 260，并把单段预测与缓存更新从 1.833 秒降至 1.402 秒。",
+  "question": "如何让 UR5 按顺序把两件物体放进指定盒子？",
+  "accent": "jade",
+  "links": {
+    "GitHub": "https://github.com/fengyixun666/LingBot-VA-UR5",
+    "原论文": "https://arxiv.org/abs/2601.21998",
+    "工程复盘": "https://github.com/fengyixun666/LingBot-VA-UR5/blob/main/docs/engineering.zh-CN.md"
+  },
+  "tags": ["UR5", "FSDP2", "LeRobot", "WebSocket", "KV Cache"],
+  "metrics": [
+    ["双相机示教", "65 条", "60 条训练 / 5 条验证"],
+    ["同步真机成功率", "65%", "13 / 20 轮按序完成"],
+    ["CFG 5 → 1", "1.402 s", "原为 1.833 s / 段"]
+  ],
+  "featured": {
+    "poster": "previews/lingbot-va.webp",
+    "preview": "previews/lingbot-va.mp4",
+    "label": "同步实拍 · 第 1 轮",
+    "result": "同步评测 13/20",
+    "description": "从遥操示教到 UR5 双物体顺序分拣",
+    "demo": "ur5-demo"
+  },
+  "videos": {
+    "ur5-early-video": {
+      "title": "早期上机 · 预测与实拍",
+      "file": "ur5-step60.mp4",
+      "poster": "ur5-step60.webp",
+      "caption": "第 8 段末尾（约 6.9 秒），上排是模型预测，下排是段末实拍。留意红柱有没有离开桌面。",
+      "chapters": [[6, "回看第 8 段 · 预测与实拍"]]
+    },
+    "ur5-demo": {
+      "title": "同步闭环 · 四轮实拍",
+      "file": "ur5-trials.mp4",
+      "poster": "lingbot-va.webp",
+      "format": "wide",
+      "caption": "左侧全局、右侧腕部。节选省略段间等待。第 2 轮绿柱滑落后，机械臂重新定位、抓取并放入黑盒。",
+      "chapters": [[0, "按序完成"], [20.17, "滑落后重抓"], [37.27, "误放黄星"], [44.07, "仍持绿柱"]]
+    },
+    "ur5-async-video": {
+      "title": "异步推理 · UR5 真机分拣",
+      "file": "ur5-async.mp4",
+      "poster": "ur5-async.webp",
+      "format": "panoramic",
+      "caption": "异步第 4 次运行，左侧为全局视角，右侧为腕部视角。560 个动作目标从首条到末条写入相隔 37.27 秒。"
+    }
+  }
+}

@@ -1,0 +1,144 @@
+<section class="study" id="ur5-training" data-brief="65 条双相机示教，完成 LeRobot 转换、动作映射和流式 VAE 编码。" data-title="数据对齐">
+  <h2>数据对齐 · 从双相机示教到动作标签</h2>
+  <div class="study-grid comparison">
+    <div class="story">
+      <p>我用手柄遥操 UR5，采集 65 条示教。每条轨迹同步记录全局画面、腕部画面、末端目标和夹爪指令。按完整轨迹划分 60 条训练、5 条验证，转换为 LeRobot v2.1。</p>
+      <p>固定手腕朝向后，我把 XYZ 和夹爪指令映射到 30 维动作接口的第 0、1、2、28 通道，屏蔽其他通道的动作损失。流式 VAE 单独编码首帧，之后每 4 帧提取一个潜帧。</p>
+      <a class="text-link" href="https://github.com/fengyixun666/LingBot-VA-UR5/blob/main/adapter/actions.py">动作映射实现 ↗</a>
+    </div>
+    <figure class="media-card">
+      <a class="zoomable" href="../assets/lingbot-va.webp" aria-label="放大查看全局和腕部相机视野">
+        <img src="../assets/lingbot-va.webp" width="800" height="300" alt="左侧全局相机看见目标盒与四个物体，右侧腕部相机提供近距离抓取视野">
+      </a>
+      <figcaption>左侧全局相机定位目标盒，右侧腕部相机观察夹爪下方的物体。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="study" id="ur5-post-training" data-brief="用 FSDP2 和梯度累积全参微调 5B 共享骨干，累计更新 300 步。" data-title="后训练">
+  <h2>后训练 · 在 40 GB 显存上微调 5B 共享骨干</h2>
+  <div class="study-grid">
+    <div class="story">
+      <p>短序列调试通过后，最长示教的 253 个潜帧触发了显存溢出。我用 FSDP2 分片和 CPU 卸载，在每个微步同步梯度，并让 CPU 和 GPU 分别通过 Gloo 和 NCCL 通信，解决梯度裁剪时的规约报错。</p>
+      <p>我根据卡数调整梯度累积次数，维持全局批量 24，完成 <strong>300 步全参数微调</strong>。最后 80 步使用 4 张 A800，每次更新累积 6 个微步。</p>
+    </div>
+    <div class="story">
+      <table class="experiment">
+        <caption>各阶段训练配置</caption>
+        <thead><tr><th scope="col">更新步数</th><th scope="col">A800</th><th scope="col">累积步数</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1–60</th><td>6 张</td><td>4</td></tr>
+          <tr><th scope="row">61–100</th><td>2 张</td><td>12</td></tr>
+          <tr><th scope="row">101–220</th><td>6 张</td><td>4</td></tr>
+          <tr class="selected"><th scope="row">221–300</th><td>4 张</td><td>6</td></tr>
+        </tbody>
+      </table>
+      <a class="text-link" href="https://github.com/fengyixun666/LingBot-VA-UR5/blob/main/docs/training.md">训练配置和接续方式 ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="study" id="ur5-first-run" data-brief="逐段对比 step 60 的预测与实拍，发现闭爪时机正确时仍会抓偏。" data-title="早期上机">
+  <h2>早期上机 · 预测中抓起了红柱，真机却抓空了</h2>
+  <div class="study-grid">
+    {{video:ur5-early-video}}
+    <div class="story">
+      <h3>抓取位置和闭爪时机要一起看</h3>
+      <p>我用 step 60 权重联调，逐段对比预测与双机位实拍。机械臂实际在偏离目标的位置合爪，红柱留在桌上。预测中的红柱却先随夹爪抬起，下一段又出现在桌面。</p>
+      <p>在 5 条留出示教上，闭爪 F1 达到 <strong>85.75%</strong>，末端目标 XYZ 逐轴平均绝对误差仍有 <strong>68.67 mm</strong>。即使闭爪时机正确，位置偏差也会造成抓空。</p>
+      <p>我初步怀疑训练不足，于是继续微调，并同时比较后续权重的位置误差、闭爪 F1 和推理耗时。</p>
+    </div>
+  </div>
+</section>
+
+<section class="study" id="ur5-selection" data-brief="选用 step 260，相比 step 300 位置误差低 5.82 mm，闭爪 F1 高 5.03 个百分点。" data-title="离线选型">
+  <h2>离线选型 · 为什么用 step 260 上机？</h2>
+  <p>我在相同的 5 条留出示教上比较 10 个检查点。回放使用示教录像和模型预测的动作历史，固定视频 CFG 为 5，视频与动作分别去噪 5 步和 10 步。</p>
+  <div class="study-grid">
+    <div class="story">
+      <table class="experiment">
+        <caption>先比较权重</caption>
+        <thead><tr><th scope="col">训练步数</th><th scope="col">XYZ MAE</th><th scope="col">闭爪 F1</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">220</th><td>51.97 mm</td><td>80.52%</td></tr>
+          <tr class="selected"><th scope="row">260</th><td>58.39 mm</td><td>84.09%</td></tr>
+          <tr><th scope="row">300</th><td>64.21 mm</td><td>79.06%</td></tr>
+        </tbody>
+      </table>
+      <p>step 220 定位误差最低，但连续抓放还要把握闭爪时机。step 260 的闭爪 F1 比它高 3.57 个百分点。与最后的 step 300 相比，step 260 位置误差低 <strong>5.82 mm</strong>，闭爪 F1 高 <strong>5.03 个百分点</strong>。</p>
+    </div>
+    <div class="story">
+      <table class="experiment">
+        <caption>再固定 step 260 调整推理配置</caption>
+        <thead><tr><th scope="col">视频 CFG</th><th scope="col">视频 / 动作步数</th><th scope="col">单段耗时</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">5</th><td>5 / 10</td><td>1.833 s</td></tr>
+          <tr><th scope="row">1</th><td>5 / 10</td><td>1.402 s</td></tr>
+          <tr class="selected"><th scope="row">1</th><td>3 / 5</td><td>0.981 s</td></tr>
+        </tbody>
+      </table>
+      <p>只把视频 CFG 从 5 调到 1，省去无条件分支，单段耗时降至 <strong>1.402 s</strong>。再减少两路去噪步数，降至 <strong>0.981 s</strong>。这里计时的是服务器本地预测和 KV 缓存更新。</p>
+    </div>
+  </div>
+  <p class="study-note">正式上机采用 step 260、CFG 1、视频 3 步和动作 5 步。该配置的离线位置误差为 55.44 mm，闭爪 F1 为 87.92%。<a href="https://github.com/fengyixun666/LingBot-VA-UR5/blob/main/data/offline.csv">查看 18 组离线实验 ↗</a></p>
+  <p class="study-note">后续回放还发现，误差对历史动作很敏感。固定 step 260 的标准配置，把历史预测换成与录像匹配的示教动作，逐轴误差从 58.39 mm 降至 4.92 mm。<a href="https://github.com/fengyixun666/LingBot-VA-UR5/blob/main/docs/engineering.zh-CN.md">历史动作对照 ↗</a></p>
+</section>
+
+<section class="study" id="ur5-evaluation" data-brief="搭建 WebSocket 闭环，逐轮核对两件物体和入盒顺序，13/20 轮成功。" data-title="真机闭环">
+  <div class="subheading">
+    <h2>真机闭环 · 按物体和放置顺序逐轮判分</h2>
+    <a href="https://github.com/fengyixun666/LingBot-VA-UR5/blob/main/docs/media.md" class="text-link">录像索引 ↗</a>
+  </div>
+  <p>我用 WebSocket 连接 Windows 控制电脑和 A800 推理服务。每段执行完，电脑回传两路实拍，服务器据此更新 KV 缓存并预测下一段。上机前，我统一了训练和推理的补零顺序。25 组离线配对中，首个有效目标与示教首点的平均距离从 22.58 降至 9.26 mm。</p>
+  <div class="study-grid">
+    {{video:ur5-demo}}
+    <div class="insight">
+      <h3>同步评测 · 20 轮</h3>
+      <p class="figure-subtitle">固定台架与任务指令，改变物体摆位</p>
+      <div class="result-bar" aria-hidden="true">
+        <span class="success" style="--count:13"></span><span class="limited" style="--count:3"></span><span class="stopped" style="--count:3"></span><span class="wrong" style="--count:1"></span>
+      </div>
+      <ul class="result-legend">
+        <li><span><i class="success"></i>按序完成</span><strong>13 轮</strong></li>
+        <li><span><i class="limited"></i>达到段数上限</span><strong>3 轮</strong></li>
+        <li><span><i class="stopped"></i>执行中止</span><strong>3 轮</strong></li>
+        <li><span><i class="wrong"></i>抓错目标</span><strong>1 轮</strong></li>
+      </ul>
+      <p>20 轮都放好了红柱，17 轮带起绿柱，最终 13 轮按序完成（65%）。其中第 13 轮在受到人为扰动后仍然完成了任务。</p>
+      <a class="text-link" href="https://github.com/fengyixun666/LingBot-VA-UR5/blob/main/data/trials.csv">逐轮数据 ↗</a>
+    </div>
+  </div>
+  <div class="study-grid comparison">
+    <div class="story">
+      <h3>14 次在黑盒上方松爪，为什么只算 13 次成功？</h3>
+      <p>我把控制日志与双相机录像逐轮对齐。第 10 轮触发了松爪标志，实际放进去的是黄色星形干扰物。第 17 轮虽然到了盒口，绿柱仍在夹爪里。核对实物才能分辨这两种失败。</p>
+      <a class="text-link" href="https://github.com/fengyixun666/LingBot-VA-UR5/blob/main/docs/evaluation.md">判分规则 ↗</a>
+    </div>
+    <figure class="media-card">
+      <a class="zoomable" href="../assets/ur5-outcomes.webp" aria-label="放大查看三组真机终态">
+        <img src="../assets/ur5-outcomes.webp" width="1120" height="700" loading="lazy" alt="第 1 轮绿柱入盒，第 10 轮误放黄星，第 17 轮仍持绿柱">
+      </a>
+      <figcaption>从左到右依次是按序完成、放错物体和到达盒口后仍持有绿柱。下排腕部视角可核对目标。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="study" id="ur5-async" data-extra data-title="延伸实验 · 异步推理">
+  <h2>延伸实验 · 异步推理如何减少换段停顿？</h2>
+  <p>离线单段计算已经低于 1 秒，真机仍会在换段时停顿。我拆解 833 个有后续请求的常规段，发现一次同步请求周期平均为 4.290 秒，其中预测往返 1.147 秒、执行约 1.115 秒、缓存更新往返 2.028 秒。</p>
+  <figure class="method-figure">
+    <a class="zoomable" href="../assets/lingbot-execution.svg" aria-label="放大查看同步与异步执行时序图">
+      <img src="../assets/lingbot-execution.svg" width="1120" height="376" loading="lazy" alt="同步组 853 次跨段平均间隔 3236.9 毫秒，异步组 113 次平均间隔 66.5 毫秒">
+    </a>
+    <figcaption>我让服务器在机械臂执行当前段时，用前向动力学模型（FDM）预测段末观测，提前规划下一段。新实拍传回后再更新历史。</figcaption>
+  </figure>
+  <div class="study-grid comparison">
+    {{video:ur5-async-video}}
+    <div class="story">
+      <h3>跨段指令间隔接近 15 Hz 下发节拍</h3>
+      <p>从上一段末条指令到下一段首条指令，同步组 853 次换段平均间隔 3,236.9 ms，异步组 113 次平均 <strong>66.5 ms</strong>。</p>
+      <p>异步组含 1 次短测和 3 次完整任务尝试，1 次按序完成，2 次中止。这组实验检验指令连续性，单独统计。</p>
+      <a class="text-link" href="https://github.com/fengyixun666/LingBot-VA-UR5/blob/main/docs/async.md">异步方法与记录 ↗</a>
+    </div>
+  </div>
+</section>

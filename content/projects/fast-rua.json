@@ -1,0 +1,13 @@
+{
+  "order": 30,
+  "category": "Robot-Use Agent",
+  "exploration": true,
+  "title": "Fast-RUA",
+  "subtitle": "工具调用与仿真执行",
+  "role": "LIBERO Spatial · 单例复现",
+  "summary": "我在单卡上接通 Fast-RUA-9B-SFT、SAM3 和 LIBERO。智能体生成 Python 代码，调用感知与抓放工具，经过 6 轮交互、117 个仿真步，把指定的黑碗放到盘子上。",
+  "links": {
+    "上游代码": "https://github.com/roboterax/Fast-RUA",
+    "原论文": "https://arxiv.org/abs/2612.06021"
+  }
+}

@@ -1,0 +1,36 @@
+<div class="wrap layout case-layout {{accent}}">
+  <aside class="contents" aria-label="项目导航">
+    <a class="index-link" href="../index.html#experience">{{back}}全部项目</a>
+    <nav class="case-nav" aria-label="本页目录">
+      <a href="#{{id}}">{{title}}</a>
+      {{sections}}
+    </nav>
+    <div class="case-resources">{{links}}</div>
+  </aside>
+  <main id="main">
+    <article class="project" id="{{id}}">
+      <header class="case-header">
+        <p class="context">{{subtitle}}</p>
+        <h1 id="{{headingId}}">{{title}}</h1>
+        {{question}}
+        <p class="summary">{{summary}}</p>
+        {{actions}}
+      </header>
+      {{metrics}}
+      {{contribution}}
+      {{body}}
+      <footer class="case-footer">
+        {{tags}}
+        <a href="../index.html#experience">{{back}}全部项目</a>
+      </footer>
+    </article>
+  </main>
+</div>
+<dialog class="image-viewer" aria-label="实验图预览">
+  <div class="viewer-tools">
+    <a href="#" target="_blank" rel="noopener">打开原图 {{external}}</a>
+    <button type="button" aria-label="关闭预览" autofocus>{{close}}</button>
+  </div>
+  <img alt="">
+  <p></p>
+</dialog>

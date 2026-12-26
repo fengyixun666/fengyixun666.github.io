@@ -1,0 +1,45 @@
+{
+  "order": 20,
+  "headingId": "fastwam-title",
+  "category": "世界动作模型",
+  "title": "Fast-WAM",
+  "subtitle": "世界动作模型仿真复现与推理消融分析",
+  "summary": "我用公开权重在 LIBERO 四套件完成 2,000 轮评测，成功率为 97.15%。另做 200 对同权重试验，先生成视频只多成功 1 轮，模型调用耗时达到首帧模式的 3.21 倍。",
+  "question": "规划动作前，值得先生成未来视频吗？",
+  "contribution": "我搭建 LIBERO 评测环境，回放失败案例，分段测量缓存与编译的收益。我按初始状态对齐 400 轮变体实验，另做 1,400 轮消融，评估去噪步数、重规划间隔和采样偏移。",
+  "links": {
+    "GitHub": "https://github.com/fengyixun666/Fast-WAM-LIBERO",
+    "原论文": "https://arxiv.org/abs/2603.16666",
+    "工程复盘": "https://github.com/fengyixun666/Fast-WAM-LIBERO/blob/main/docs/engineering.zh-CN.md"
+  },
+  "tags": ["MoT", "DiT", "KV Cache", "CUDA Graph", "LIBERO / MuJoCo"],
+  "metrics": [
+    ["LIBERO 主评测", "97.15%", "1,943 / 2,000 轮"],
+    ["原版模型调用", "92.38 ms", "单张 A800 · 文本预编码"],
+    ["核心计算加速", "11.23×", "首帧缓存与编译"]
+  ],
+  "featured": {
+    "poster": "previews/fast-wam.webp",
+    "preview": "previews/fast-wam.mp4",
+    "label": "仿真回放 · 2×",
+    "result": "LIBERO 97.15%",
+    "description": "评测生成未来视频的收益与延迟",
+    "demo": "libero-demo"
+  },
+  "videos": {
+    "libero-demo": {
+      "title": "首帧与显式视频 · 配对回放",
+      "file": "libero-comparison.mp4",
+      "poster": "fastwam-pairs.webp",
+      "format": "wide",
+      "caption": "左侧直接预测动作，右侧先生成视频。白杯试次 2 只有左侧成功，试次 9 只有右侧成功。首页双壶预览取自试次 8 的首帧模式。",
+      "chapters": [[30, "白杯 · 试次 2", 36], [36, "白杯 · 试次 9", 42], [48, "双壶 · 试次 4", 54], [54, "双壶 · 试次 8", 60]]
+    },
+    "libero-forecast": {
+      "title": "双壶上灶 · 预测与仿真观测",
+      "file": "fastwam-prediction.mp4",
+      "poster": "fastwam-prediction.webp",
+      "caption": "试次 5。上排是预测，下排是仿真观测。对照第二只壶与夹爪的相对位置。"
+    }
+  }
+}

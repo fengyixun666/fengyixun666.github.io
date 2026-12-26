@@ -1,0 +1,13 @@
+{
+  "order": 40,
+  "category": "Robot-Use Agent",
+  "exploration": true,
+  "title": "TurboRUA",
+  "subtitle": "SFT 与 RL 同初态对照",
+  "role": "LIBERO Object · 单例复现",
+  "summary": "我固定汤罐入篮任务的初始状态，用官方 SFT 与 RL 权重各执行一次。两者均达成目标，分别用了 140 和 136 个控制步。我再用独立仿真回放，逐步核对动作与终态奖励。",
+  "links": {
+    "上游代码": "https://github.com/Littleor/TurboRUA",
+    "原论文": "https://arxiv.org/abs/2612.21840"
+  }
+}
