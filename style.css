@@ -104,8 +104,11 @@ a:hover { text-decoration: underline; }
 .shortcuts a:last-child { color: var(--blue); font-size: 13px; }
 .intro h1 { font-size: clamp(29px, 2.5vw, 36px); line-height: 1.25; margin-bottom: 14px; letter-spacing: -.035em; }
 .intro > p { font-size: 15px; line-height: 1.85; color: var(--body); text-wrap: pretty; }
-.intro .lead { color: var(--ink); font-size: clamp(17px, 1.38vw, 20px); margin-bottom: 7px; line-height: 1.7; }
+.intro .lead { color: var(--ink); font-size: clamp(17px, 1.38vw, 20px); margin-bottom: 7px; line-height: 1.7; text-wrap: balance; }
 .lead strong { font-weight: 720; color: var(--blue); white-space: nowrap; }
+.intro .research-focus { margin-top: 9px; }
+.research-focus strong { color: var(--blue); }
+.research-focus a, .intro > p span { white-space: nowrap; }
 .career-callout {
   margin-top: 24px;
   padding: 12px 18px;
